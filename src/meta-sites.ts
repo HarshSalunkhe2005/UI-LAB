@@ -257,4 +257,19 @@ export const NEW_SITES: PatternMeta[] = [
     a11y: 'Servings is a labelled group with a stepper and a spoken value; the unit and sound controls are switches with names; each timer is role=timer with start, pause and reset buttons that say what they do; step progress is announced in a status line; Cook mode enlarges type and keeps the content order.',
     deps: ['@fontsource-variable/fraunces', '@fontsource-variable/hanken-grotesk', 'sites/_shared.ts'],
   },
+  {
+    slug: 'site-marginalia',
+    title: 'Site: MARGINALIA (indie browser-extension page)',
+    category: 'Sites',
+    summary: 'A calm product page for a fictional browser extension that adds private margin notes to any page: a browser-frame picture you switch between, a plain spec grid, a permissions list that says what it can and cannot see, and a quiet support band. Cool off-white, ink and tinted shadows; the only colour is inside the pictures.',
+    when: [
+      'Indie products, extensions and small tools where trust and clarity sell better than spectacle',
+      'Reference for the Quiet Showcase world: one accessible tablist with a crossfade, a four-eight trust split, a spec grid with no cards and a support band',
+    ],
+    file: 'sites/marginalia/index.tsx',
+    files: ['sites/marginalia/index.tsx', 'sites/marginalia/art.tsx', 'sites/marginalia/styles.css', 'sections/VariantSwitcher.tsx', 'sections/TrustSplit.tsx', 'sections/SpecGrid.tsx', 'sections/SupportBand.tsx'],
+    tags: ['site', 'full page', 'niche world', 'quiet showcase', 'product page', 'extension', 'tabs', 'trust', 'operate'],
+    a11y: 'One h1 and landmarks; the picture switcher is a roving-tabindex tablist with arrow keys and a live caption; the permissions status is text, not colour; motion is a short crossfade, removed under reduced motion; the demo buttons announce that nothing can be installed in a status region; the pictures are decorative.',
+    deps: ['@fontsource-variable/bricolage-grotesque', '@fontsource-variable/geist', 'sites/_shared.ts'],
+  },
 ]

@@ -42,6 +42,7 @@ export const ROUTES: Route[] = [
   { brief: 'order, checkout, booking, tickets, line items and a total', mode: 'Operate', world: '23 Thermal Receipt', card: 'niche-worlds.md', proof: ['site-till-roll', 'shop-cart'], move: 'The receipt is the form: lines, total and barcode update as the order changes.' },
   { brief: 'teach, explain, document, onboard, "how does it work"', mode: 'Read', world: '24 Explorable Explainer', card: 'niche-worlds.md', proof: ['site-curves', 'article-layout'], move: 'Each passage sits beside a figure you can move, with the formula or code updating live.' },
   { brief: 'maps, depth, terrain, travel, science', mode: 'Experience', world: '20 Nautical Chart', card: 'niche-worlds.md', proof: ['site-tidewater', 'niche-nautical-chart'], move: 'A generated contour field that responds to a control.' },
+  { brief: 'indie product, browser extension, small tool: what it does, what it can see, where to get help', mode: 'Persuade', world: '25 Quiet Showcase', card: 'niche-worlds.md', proof: ['site-marginalia', 'variant-switcher'], move: 'A browser-frame picture you switch between with real tabs, a permissions list in plain words, and no feature cards.' },
 ]
 
 /** Techniques you are likely to want regardless of world. Each slug rebuilds a studied site. */

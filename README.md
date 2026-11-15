@@ -4,7 +4,7 @@ A design skill for coding agents, and the library behind it.
 
 **The skill** makes an AI coding agent follow a short, gated procedure before it writes UI: write the brief, name the house style it would fall into by default and leave it, pick a direction from design worlds that differ, build, then render the page at 1440 px and a true 375 px and fix what the checks find before calling it done. It works in Claude Code and any agent that reads a `SKILL.md` skills folder.
 
-**The library** is 263 working patterns (22 of them whole sites), each with a live demo, its code, when to use it and an accessibility note. Everything in it runs live, shows its code, and says how it behaves for people who use a keyboard or a screen reader.
+**The library** is 268 working patterns (23 of them whole sites), each with a live demo, its code, when to use it and an accessibility note. Everything in it runs live, shows its code, and says how it behaves for people who use a keyboard or a screen reader.
 
 **Live site:** https://ui-lab-weld.vercel.app
 
@@ -54,7 +54,7 @@ The full results, with the judges' own words, are in [`evals/results/`](evals/re
 | Part | What it is |
 |---|---|
 | **Patterns** (`src/patterns/`) | One self-contained, copyable file each, grouped by category. The index is [`src/meta.ts`](src/meta.ts) plus `meta-moves.ts`, `meta-niche.ts`, `meta-css.ts` and `meta-sites.ts`. |
-| **Sites** (`src/patterns/sites/`) | 22 whole websites, one design world each, from a night-train departures board and a botanical field notebook to a tide planner, a museum exhibition, a playable CRT arcade and a kitchen recipe page. Open any pattern page and press *Launch full screen*. |
+| **Sites** (`src/patterns/sites/`) | 23 whole websites, one design world each, from a night-train departures board and a botanical field notebook to a tide planner, a museum exhibition, a playable CRT arcade and a kitchen recipe page. Open any pattern page and press *Launch full screen*. |
 | **References** (`src/references.ts`) | 68 teardowns of studied sites. Page `#/references`, also `/references.md` and `/references.json`. |
 | **Styles** (page `#/styles`) | Every design world on one page, filterable by what the visitor is doing. |
 | **Evidence** (page `#/evidence`) | Eight briefs, plain Sonnet next to Sonnet with the skill, with the blind verdict and the judges' reasoning on each row, losses included. Data in `src/evidence.ts`, pictures in `public/evidence/`. |

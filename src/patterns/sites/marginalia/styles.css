@@ -1,0 +1,59 @@
+/* MARGINALIA (world 25, Quiet Showcase). Scoped under .site-marginalia by hand: every rule starts with the wrapper class. */
+.site-marginalia {
+  --qs-bg: #F6F7F9; --qs-surface: #FFFFFF; --qs-sunken: #EEF0F4; --qs-ink: #14171F; --qs-ink-2: #464D5B; --qs-ink-3: #6A7180;
+  --qs-ok: #1F9D55; --qs-link: #0A66C2; --qs-shadow: rgb(20 23 31 / .10);
+  --qs-display: 'Bricolage Grotesque Variable', 'Geist Variable', sans-serif;
+  background: var(--qs-bg); color: var(--qs-ink); min-height: 100svh; overflow-x: clip;
+  font-family: 'Geist Variable', ui-sans-serif, system-ui, sans-serif; font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+}
+.site-marginalia * { box-sizing: border-box; }
+.site-marginalia a { color: inherit; }
+.site-marginalia :focus-visible { outline: 2px solid var(--qs-link); outline-offset: 2px; }
+
+.site-marginalia .top { max-width: 1200px; margin: 0 auto; padding: 20px 20px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.site-marginalia .logo { min-height: 44px; display: inline-flex; align-items: center; font-family: var(--qs-display); font-weight: 600; font-size: 20px; letter-spacing: -0.015em; text-decoration: none; margin-right: auto; }
+.site-marginalia .top nav { display: flex; gap: 6px; }
+.site-marginalia .top nav a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 999px; text-decoration: none; color: var(--qs-ink-2); transition: color .15s, background-color .15s; }
+.site-marginalia .top nav a:hover { color: var(--qs-ink); background: var(--qs-sunken); }
+
+.site-marginalia .pill { min-height: 44px; display: inline-flex; align-items: center; padding: 0 24px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--qs-ink) 22%, transparent); background: var(--qs-surface); color: var(--qs-ink); font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; transition: background-color .15s, border-color .15s; }
+.site-marginalia .pill:hover { border-color: color-mix(in srgb, var(--qs-ink) 45%, transparent); }
+.site-marginalia .pill.dark { background: var(--qs-ink); color: #fff; border-color: var(--qs-ink); }
+.site-marginalia .pill.dark:hover { background: var(--qs-ink-2); border-color: var(--qs-ink-2); }
+
+.site-marginalia .hero { max-width: 1200px; margin: 0 auto; padding: 56px 20px 40px; }
+.site-marginalia .hero h1 { font-family: var(--qs-display); font-weight: 600; font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.04; letter-spacing: -0.02em; max-width: 16ch; text-wrap: balance; }
+.site-marginalia .lede { margin-top: 20px; max-width: 40rem; font-size: 17px; line-height: 1.65; color: var(--qs-ink-2); }
+.site-marginalia .row { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+.site-marginalia .status { min-height: 26px; margin-top: 14px; color: var(--qs-ink-2); }
+
+.site-marginalia .show { max-width: 1200px; margin: 0 auto; padding: 24px 20px 72px; }
+
+.site-marginalia .foot { max-width: 1200px; margin: 0 auto; padding: 24px 20px 56px; color: var(--qs-ink-2); font-size: 14px; }
+.site-marginalia .foot p { max-width: 44rem; }
+
+/* drawn stand-ins for screenshots */
+.site-marginalia .art { position: relative; height: 100%; background: #fff; overflow: hidden; font-size: clamp(8.5px, 1.5vw, 13.5px); line-height: 1.55; color: var(--qs-ink); }
+.site-marginalia .art-page { position: absolute; left: 5%; top: 7%; width: 56%; }
+.site-marginalia .art-kicker { font-size: .8em; letter-spacing: .08em; text-transform: uppercase; color: var(--qs-ink-3); }
+.site-marginalia .art h3 { font-family: var(--qs-display); font-weight: 600; font-size: 2em; line-height: 1.1; margin: .35em 0 .6em; letter-spacing: -0.015em; }
+.site-marginalia .art-p { margin-bottom: .9em; color: var(--qs-ink-2); }
+.site-marginalia .art.highlight .hl { background: #BFE8C9; }
+.site-marginalia .art.highlight .hl2 { background: #FFD9B0; }
+.site-marginalia .note { position: absolute; right: 4%; width: 31%; padding: .8em .9em; border-radius: .7em; background: #FFF3C4; color: var(--qs-ink); box-shadow: 0 1px 3px var(--qs-shadow); }
+.site-marginalia .n1 { top: 9%; }
+.site-marginalia .n2 { top: 46%; }
+.site-marginalia .legend { position: absolute; right: 4%; top: 9%; padding: .6em .9em; border-radius: .7em; background: var(--qs-sunken); display: flex; align-items: center; gap: .5em; color: var(--qs-ink); }
+.site-marginalia .sw { width: .9em; height: .9em; border-radius: 3px; display: inline-block; }
+.site-marginalia .sw.a { background: #BFE8C9; }
+.site-marginalia .sw.b { background: #FFD9B0; margin-left: .6em; }
+.site-marginalia .panel { position: absolute; right: 4%; top: 7%; width: 34%; padding: 1em; border-radius: .8em; background: var(--qs-sunken); color: var(--qs-ink); }
+.site-marginalia .panel pre { margin: .6em 0; font: inherit; font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: .85em; white-space: pre-wrap; color: var(--qs-ink-2); }
+.site-marginalia .chip { display: inline-block; padding: .35em .9em; border-radius: 999px; background: var(--qs-ink); color: #fff; }
+
+@media (max-width: 640px) {
+  .site-marginalia .top nav { order: 3; width: 100%; }
+  .site-marginalia .hero { padding-top: 32px; }
+  .site-marginalia .art-page { width: 90%; }
+  .site-marginalia .note, .site-marginalia .legend, .site-marginalia .panel { display: none; }
+}

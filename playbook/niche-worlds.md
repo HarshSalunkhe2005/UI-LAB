@@ -191,6 +191,19 @@ communicates), then rebuild it for the content in front of you.
 
 ---
 
+## 25. Quiet Showcase
+**Proof:** site `site-marginalia`, patterns `variant-switcher`, `trust-split`, `spec-grid`, `support-band`.
+**Use for:** indie products, browser extensions and small tools sold on clarity and trust: a person deciding whether to install something and wanting to know what it does and what it can see. A Persuade world.
+**Metaphor:** a well-made product page from someone who would rather you understood it than were impressed.
+**Palette:** cool off-white `#F6F7F9`, white surfaces, a sunken `#EEF0F4`, ink `#14171F` with two quieter inks (`#464D5B`, `#6A7180`), one status green `#1F9D55` and one link blue `#0A66C2`. Shadows are tinted with the ink at 10%, never black. Colour comes from the content (the pictures), not the chrome.
+**Type:** Bricolage Grotesque semibold for headings, `clamp(1.85rem, 3.2vw, 2.6rem)`, tracking -0.015em, balanced; Geist for text, 17px for the lede and 15px for body, relaxed leading.
+**Motion:** short transitions (150 to 300ms) and one crossfade; no keyframes, no scroll effects, the browser scrolls. Removed under reduced motion.
+**Signature:** the picture is the pitch: a browser frame you switch between with real tabs, a caption that says what changed, and a permissions list written in the visitor's words.
+**Needs:** real screenshots or honest drawn stand-ins, a permissions list that matches what the product actually requests, a place to reach a person.
+**Refuse:** stock testimonials and logo walls, icon-in-a-card feature grids, gradients on the chrome, urgency, anything that moves on its own.
+
+---
+
 ## Choosing between a niche world and a general one
 
 | Brief smells like... | Start with |
@@ -203,6 +216,7 @@ communicates), then rebuild it for the content in front of you.
 | exhibition, collection, heritage | 14 Museum Placard |
 | seasonal, grow, cook, calendar | 15 Seed Packet |
 | draw, reading, game of chance | 17 Tarot |
+| indie product, browser extension, small tool, "what can it see?" | 25 Quiet Showcase |
 | health, dose, safety | 18 Clinical Label |
 | type, design system | 19 Type Specimen |
 | depth, terrain, travel | 20 Nautical Chart |
