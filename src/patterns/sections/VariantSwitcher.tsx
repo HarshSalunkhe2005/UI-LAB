@@ -41,7 +41,7 @@ export function VariantSwitcher({ variants, url, label }: { variants: Variant[];
     <div style={QS} className="relative isolate mx-auto w-full max-w-[1000px]">
       <div
         aria-hidden
-        className="pointer-events-none absolute -inset-x-6 -top-4 -bottom-10 -z-10 rounded-[3rem] bg-[radial-gradient(60%_60%_at_30%_30%,#8fb8ff,transparent_70%),radial-gradient(50%_60%_at_75%_70%,#ffd9a8,transparent_70%)] opacity-40 blur-3xl"
+        className="pointer-events-none absolute -inset-x-6 -top-4 -bottom-10 -z-10 rounded-[3rem] bg-[radial-gradient(60%_60%_at_30%_30%,#8fb8ff,transparent_70%),radial-gradient(50%_60%_at_75%_70%,#ffd9a8,transparent_70%)] opacity-60 blur-3xl"
       />
       <div className="overflow-hidden rounded-xl border border-[color:var(--qs-ink)]/10 bg-[var(--qs-surface)] shadow-[0_18px_48px_-16px_var(--qs-shadow),0_2px_6px_var(--qs-shadow)]">
         <div className="flex items-center gap-3 border-b border-[color:var(--qs-ink)]/10 bg-[var(--qs-sunken)] px-4 py-2.5">
