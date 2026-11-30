@@ -12,6 +12,7 @@ import EvidencePage from './EvidencePage'
 import PlaybookPage from './PlaybookPage'
 import { CATEGORY_INFO, START_PATHS, HOW_IT_WORKS } from './categories'
 import { SiteLauncher, SiteStage, SiteSources } from './SiteViews'
+import { ErrorBoundary } from './ErrorBoundary'
 
 const SOURCES = import.meta.glob(['./patterns/**/*.tsx', '!./patterns/sites/**'], { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>
 
@@ -190,7 +191,7 @@ function LivePreview({ Component, category }: { Component: ComponentType; catego
           className="pointer-events-none absolute top-1/2 left-0 p-8"
           style={{ width: `${100 / zoom}%`, transform: `translateY(-50%) scale(${zoom})`, transformOrigin: '0 50%' }}
         >
-          <Suspense fallback={null}><Component /></Suspense>
+          <ErrorBoundary mode="silent" label="card preview"><Suspense fallback={null}><Component /></Suspense></ErrorBoundary>
         </div>
       )}
     </div>
@@ -550,7 +551,7 @@ function PatternPage({ pattern }: { pattern: Pattern }) {
             tab === 'preview' ? <SiteLauncher pattern={pattern} /> : <SiteSources files={pattern.files ?? [pattern.file]} />
           ) : tab === 'preview' || !code ? (
             <div className="p-5 sm:p-10">
-              <Suspense fallback={<p className="font-mono text-xs text-fg-muted" role="status">Loading…</p>}><Component /></Suspense>
+              <ErrorBoundary label={pattern.slug}><Suspense fallback={<p className="font-mono text-xs text-fg-muted" role="status">Loading…</p>}><Component /></Suspense></ErrorBoundary>
             </div>
           ) : (
             <CodeBlock code={code} />

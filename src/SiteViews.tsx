@@ -1,4 +1,5 @@
 import { Suspense, useEffect, useState } from 'react'
+import { ErrorBoundary } from './ErrorBoundary'
 import type { Pattern } from './registry'
 import { CodeBlock, CopyButton } from './CodeBlock'
 
@@ -74,9 +75,11 @@ export function SiteStage({ pattern }: { pattern: Pattern }) {
 
   return (
     <>
-      <Suspense fallback={<div className="grid min-h-dvh place-items-center bg-bg font-mono text-xs text-fg-muted">Loading {pattern.title}…</div>}>
-        <Component />
-      </Suspense>
+      <ErrorBoundary mode="page" label={pattern.slug}>
+        <Suspense fallback={<div className="grid min-h-dvh place-items-center bg-bg font-mono text-xs text-fg-muted">Loading {pattern.title}…</div>}>
+          <Component />
+        </Suspense>
+      </ErrorBoundary>
       <nav aria-label="Back to UI Lab"><a
         href={back}
         className="fixed bottom-4 left-4 z-[1000] flex items-center gap-2 rounded-full border border-white/20 bg-black/70 px-3.5 py-2 font-mono text-[11px] text-white shadow-lg backdrop-blur-md hover:bg-black/85"
