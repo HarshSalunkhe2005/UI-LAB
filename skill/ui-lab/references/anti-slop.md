@@ -75,6 +75,25 @@ When agents avoid A to C using the menu below, they tend to land in the same new
 | D5 | Austerity as the whole idea: no imagery, no colour fields, no scale contrast | Restraint without a reason | manual | Spend restraint deliberately: one place of real visual weight per screen, and rhythm changes down the page |
 | D6 | Always picking the same two worlds for a brief type | Taste fell back to habit | manual | Draw candidates from two families that did not win last time on this kind of brief |
 
+## E. Finish and proof defaults (added after the 2026 research pass)
+
+Blind reviewers kept choosing the plainer, more finished page. These are the finish failures behind that, plus proof that is present but not believable.
+
+| # | Name | Why it reads as AI | Signal | Instead |
+|---|---|---|---|---|
+| E1 | Everything uniform: one padding, one radius, one card height all the way down | Nothing leads the eye | manual | Let the primary element be bigger, closer or heavier; vary section padding with the weight of the section |
+| E2 | Two hero buttons of equal weight | The page has not decided what the visitor should do | manual | One dominant action; the second as a text link |
+| E3 | Hero art the first screen does not need: floating blobs, abstract mesh, a generic 3D shape | Fills the space and says nothing | manual | The product doing its job, or no hero art |
+| E4 | A card around everything, with a coloured stripe down one edge for decoration | Container as a reflex | manual | A card only where it holds an interaction; a stripe only for status, owner or selection |
+| E5 | Mixed icon styles or empty initial avatars in one page | Assembled from different sources | manual | One icon set and one stroke weight; avatars with a brand-derived ground |
+| E6 | No empty, loading, error, focus or disabled state | Only the happy path was drawn | manual | Draw each state the page can reach; an empty state says what to do next |
+| E7 | Testimonials from "Sarah J." at "TechCorp"; proof with no source or no outcome | Placeholder proof reads as invented | manual | A named person and role with a concrete result, or no testimonial |
+| E8 | Product shown as a floating card on a gradient | The product is decorated, not demonstrated | manual | The real interface in context, with a visible result: input going in, outcome coming out |
+| E9 | Hero full viewport height at 375, hiding everything under it | Looks neat on the author's screen | render: first section height at 375 | Cap near 75 percent of the screen so the next section shows |
+| E10 | Reveal and hover motion slower than 150 ms for routine actions; animating width or height; pulsing with no state | Seasoning | manual | 100 to 150 ms for routine actions, 200 to 300 ms for larger changes, transform and opacity only |
+| E11 | Over-written copy | Padding to fill sections | manual | Cut a third of the words; keep the sentence only this product can say |
+| E12 | Blending two or three references into one safe middle | The blend is the house style | manual | Choose one direction and keep its signature traits |
+
 ## Alternatives menu, per axis (use to choose, not to copy)
 
 **Ground:** warm paper; cool neutral light; mid-tone flat colour as the whole page; deep dark with one lit surface; photographic or illustrated field; high-contrast black on white with no tint; a tint borrowed from the product's material (kraft, blueprint, terminal, signage).

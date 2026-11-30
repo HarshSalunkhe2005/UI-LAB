@@ -71,7 +71,7 @@ Dense UI rules (details in `references/dense-ui.md`):
 
 Code that was never rendered is a guess. Do not write "works" or "responsive" in the handoff unless you rendered it.
 
-**Path A: you can render.**Use a browser tool, or headless Chrome or Edge with a screenshot flag, at 1440x900 and 375x812. Headless browsers refuse windows narrower than about 500 px, so for the 375 view load the page in a 375 px wide iframe or use the browser's device emulation. Open the screenshots and look at every screen-sized slice, then record the result in `design/verify.md` from `templates/verify-log.md`.
+**Path A: you can render.** Use a browser tool, or headless Chrome or Edge with a screenshot flag, at 1440x900 and 375x812. Headless browsers refuse windows narrower than about 500 px, so for the 375 view load the page in a 375 px wide iframe or use the browser's device emulation. Open the screenshots and look at every screen-sized slice, then record the result in `design/verify.md` from `templates/verify-log.md`.
 
 **Path B: you cannot render.**Write NOT RENDERED in the handoff with the list of checks you could not do; a clean audit is not a pass of the checklist below.
 
@@ -130,7 +130,8 @@ Output is `templates/critique-report.md`, filled. Rules:
 | Anything moves, scrolls, loads or transitions | `references/motion.md` |
 | Forms, focus, contrast, keyboard, screen readers | `references/accessibility.md` |
 | Something fails verification or renders wrong | `references/fixes.md` |
-| One of the twelve situations in the Gate 4 table | that pattern file |
+| A marketing page for a software product, AI tool or app | `references/saas-landing.md` |
+| One of the situations in the Gate 4 table | that pattern file |
 | Writing an artifact | the matching file in `templates/` |
 
 Load only what the trigger names. A typical task needs this file, the anti-slop list, the world index, two worlds, one or two references and the templates.
