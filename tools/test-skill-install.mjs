@@ -10,7 +10,7 @@
 //     installed folder only (so it reads nothing else, spawns nothing, writes nothing)
 // Not covered: whether a particular agent actually chooses to load the skill (needs a live agent session).
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -25,7 +25,8 @@ const walk = (d, base = d) => readdirSync(d).flatMap((n) => {
   return statSync(p).isDirectory() ? walk(p, base) : [relative(base, p).split(sep).join('/')]
 }).sort()
 
-for (const zipName of ['ui-lab-pro.zip', 'ui-lab-lite.zip']) {
+// the public repo builds only the Lite zip; the Pro zip exists only where the Pro sources do
+for (const zipName of ['ui-lab-pro.zip', 'ui-lab-lite.zip'].filter((n) => existsSync(join(ROOT, 'release', n)))) {
   console.log(`\n${zipName}`)
   const zipPath = join(ROOT, 'release', zipName)
   const home = mkdtempSync(join(tmpdir(), 'uilab-home-'))

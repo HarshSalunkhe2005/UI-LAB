@@ -10,7 +10,10 @@ const read = (p) => readFileSync(join(SK, p), 'utf8').replace(/\r\n/g, '\n')
 let n = 0, failed = false
 const t = (name, fn) => { try { fn(); n++ } catch (e) { failed = true; console.error(`FAIL ${name}\n  ${e.message}`) } }
 
-const skill = read('SKILL.md')
+// the public repo holds the Lite source only (Pro-only files live in the private Pro repo): judge SKILL.md as the Lite build would read it
+const HAS_PRO = existsSync(join(SK, 'scripts', 'verify.mjs'))
+let skill = read('SKILL.md')
+if (!HAS_PRO) skill = skill.split('\n').filter((l) => !l.includes('{{pro-line}}')).join('\n').replace(/\{\{pro\}\}[\s\S]*?\{\{\/pro\}\}/g, '')
 t('SKILL.md is at most 250 lines', () => assert.ok(skill.split('\n').length <= 250, `${skill.split('\n').length} lines`))
 
 t('every file named in the "Read this when" table exists', () => {
@@ -33,7 +36,7 @@ t('anti-slop has at least 30 entries in sections A to D', () => {
 t('every anti-slop entry has name, why, signal and instead', () => {
   for (const r of rows) assert.equal(r.split('|').length - 2, 5, `bad column count: ${r.slice(0, 60)}`)
 })
-t('every "audit: <rule>" signal names a rule the audit script implements', () => {
+if (HAS_PRO) t('every "audit: <rule>" signal names a rule the audit script implements', () => {
   const audit = readFileSync(join(SK, 'scripts', 'audit-ui.mjs'), 'utf8')
   const bad = []
   for (const r of rows) {
@@ -46,8 +49,8 @@ t('every "audit: <rule>" signal names a rule the audit script implements', () =>
 t('typography.md lists fifteen pairings', () => assert.equal(read('references/typography.md').split('\n').filter((l) => /^\| \d+ \|/.test(l)).length, 15))
 
 const files = readdirSync(join(SK, 'patterns')).filter((f) => f.endsWith('.html'))
-t('patterns: 12 files (the ones SKILL.md names), each with a complete header and no external requests', () => {
-  assert.ok(files.length === 12, `${files.length} patterns`)
+t(`patterns: ${HAS_PRO ? 12 : 10} files (the ones SKILL.md names), each with a complete header and no external requests`, () => {
+  assert.ok(files.length === (HAS_PRO ? 12 : 10), `${files.length} patterns`)
   for (const f of files) {
     const text = read(`patterns/${f}`)
     for (const k of ['pattern:', 'title:', 'category:', 'tier:', 'when:', 'a11y:', 'adapt:']) assert.ok(text.includes(`\n${k}`), `${f}: missing ${k}`)
@@ -67,7 +70,7 @@ t('every packaged pattern is named in the Gate 4 table, and every named pattern 
   for (const f of files) assert.ok(named.includes(f), `${f} is packaged but SKILL.md does not name it`)
   for (const f of named) assert.ok(files.includes(f), `SKILL.md names ${f} which is not packaged`)
 })
-t('Gate 5 runs scripts/verify.mjs and every gate it maps has a section in fixes.md', () => {
+if (HAS_PRO) t('Gate 5 runs scripts/verify.mjs and every gate it maps has a section in fixes.md', () => {
   assert.ok(skill.includes('scripts/verify.mjs'))
   const fixes = read('references/fixes.md')
   const verify = read('scripts/verify.mjs')

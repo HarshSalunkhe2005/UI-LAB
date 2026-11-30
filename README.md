@@ -29,7 +29,7 @@ Or by hand: copy the folder [`skills/ui-lab`](skills/ui-lab) into `~/.claude/ski
 | **Redesign** | An existing UI | Preserve-first: the content, order and wiring stay, the skin changes; before and after are compared at both widths |
 | **Critique** | Any UI, yours or someone else's | A scored report with concrete fixes, seeded by a static audit of the source |
 
-The skill's source is in [`skill/ui-lab`](skill/ui-lab); `npm run skill` builds the Lite package into `skills/ui-lab` (what the plugin installs) and writes both zips to `release/`. Lite has the procedure, 24 design worlds in 6 families, a catalogue of the defaults to avoid, 10 patterns for the situations agents rebuild badly, and the fixes catalogue. Pro adds a 36-rule static audit, 2 more patterns, and `scripts/verify.mjs`: one command that renders at 1440 and a true 375, measures ten mechanical gates, saves contact sheets of every screen of the page and writes the verification log.
+The skill's source is in [`skill/ui-lab`](skill/ui-lab); `npm run skill` builds the Lite package into `skills/ui-lab` (what the plugin installs) and writes `release/ui-lab-lite.zip`. Lite has the procedure, 24 design worlds in 6 families, a catalogue of the defaults to avoid, 10 patterns for the situations agents rebuild badly, and the fixes catalogue. Pro adds a 36-rule static audit, 2 more patterns, and `scripts/verify.mjs`: one command that renders at 1440 and a true 375, measures ten mechanical gates, saves contact sheets of every screen of the page and writes the verification log.
 
 ## What the evidence says
 
@@ -69,7 +69,7 @@ npm install
 npm run dev        # http://localhost:5180
 npm run build      # typecheck, static build and the AI files; fails on broken metadata
 npm test           # tests for the pure logic and the pattern counts
-npm run skill      # build and validate the skill package (release/ui-lab-lite.zip, release/ui-lab-pro.zip and the Lite plugin copy)
+npm run skill      # build and validate the skill package (release/ui-lab-lite.zip and the Lite plugin copy)
 npm run skill:test # clean-install test plus tests for the skill, its scripts and its worlds
 ```
 

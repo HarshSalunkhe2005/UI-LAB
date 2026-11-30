@@ -104,7 +104,9 @@ async function main() {
 
   const summary = []
   let liteFiles = []
-  for (const [variant, zipName] of [['pro', `${NAME}-pro.zip`], ['lite', `${NAME}-lite.zip`]]) {
+  // the public repo holds the Lite source only; Pro-only sources live in the private Pro repo, where this same script also builds the Pro zip
+  const hasPro = set.has(`${NAME}/scripts/verify.mjs`)
+  for (const [variant, zipName] of [...(hasPro ? [['pro', `${NAME}-pro.zip`]] : []), ['lite', `${NAME}-lite.zip`]]) {
     const stage = join(OUT, 'stage', variant)
     const keep = headers.filter((h) => variant === 'pro' || h.tier === 'lite')
     const files = []
@@ -134,7 +136,7 @@ async function main() {
     mkdirSync(dirname(dest), { recursive: true })
     writeFileSync(dest, f.data)
   }
-  console.log(`Built.\n  ${summary.join('\n  ')}\n  stage dirs: release/stage/{pro,lite}/${NAME}/`)
+  console.log(`Built.\n  ${summary.join('\n  ')}\n  stage dirs: release/stage/${hasPro ? '{pro,lite}' : 'lite'}/${NAME}/`)
 }
 
 if (process.argv[1] && process.argv[1].replace(/\\/g, '/').endsWith('tools/build-skill.mjs')) {

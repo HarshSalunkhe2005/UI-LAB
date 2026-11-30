@@ -6,7 +6,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const PKG = join(ROOT, 'release', 'stage', 'pro', 'ui-lab')
+const PKG = existsSync(join(ROOT, 'release', 'stage', 'pro', 'ui-lab')) ? join(ROOT, 'release', 'stage', 'pro', 'ui-lab') : join(ROOT, 'release', 'stage', 'lite', 'ui-lab')
 if (!existsSync(PKG)) { console.error('Run `npm run skill` first (no staged package found).'); process.exit(2) }
 const max = Number(process.argv[process.argv.indexOf('--max') + 1]) || 18000
 const quiet = process.argv.includes('--quiet')
