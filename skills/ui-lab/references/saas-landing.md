@@ -28,7 +28,7 @@ Read this at Gate 3 when the brief is a marketing page for a software product, a
 
 - Named person, role, company and one outcome. If the brief gives none, invent none: write "Example quote, replace before launch" or leave the section out. A plausible fake is worse than a gap (E7, A6, A7).
 - Numbers only with a source or a unit and a date. Put the source where it can be read: small grey text under a chart is not proof.
-- Logos: real names or none. Faint logos on dark grounds do not read.
+- Logos: real names or none. Faint logos on dark grounds do not read. Label each one with the kind of system it is (channel, CRM, data warehouse, issue tracker) so the row carries information.
 
 ## Pricing
 

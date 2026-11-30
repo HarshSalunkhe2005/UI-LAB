@@ -35,6 +35,7 @@ Decide in this order. A higher item is never traded for a lower one.
 - **Motion.** One authored moment, not an identical entrance on every section. Ease out from a visible default. Routine actions 100 to 150 ms. Transform and opacity first; filters, masks and clips only where they stay smooth.
 - **States.** Rest, hover, focus, active, disabled, loading, error and empty, for everything a person can touch.
 - **Browser surfaces.** The parts you did not draw still carry the design: text selection colour, caret colour, scrollbars, focus rings, link underline offset, tabular figures in data. Theme them from the palette. Browser defaults here are the cheapest sign that a page was assembled rather than built.
+- **Pinned bars.** A bottom tab bar or floating bar needs bottom space in the scrolling area at least its own height. Scroll to the last item and confirm it clears the bar, at 375 and in any device frame.
 - **Coverage.** Every requirement in the brief is present and can be found in seconds.
 
 ## 4. Refuse, unless the brief earns it
