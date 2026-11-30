@@ -10,6 +10,8 @@
 | Accent strategy | | | | |
 | Motion | | | | |
 
+**Dials (1 to 10, see craft-floor.md):** variance ___   motion ___   density ___
+
 **Rolls:** family number (0 to 5): ___   ground number (0 to 3): ___   ground treatment used: ___
 
 **Two candidate directions** (different ground, type voice and accent logic) and why one was chosen:

@@ -1,0 +1,8 @@
+{
+ "a-opus": "skill=B",
+ "a-sonnet": "skill=A",
+ "b-opus": "skill=A",
+ "b-sonnet": "skill=A",
+ "c-opus": "skill=A",
+ "c-sonnet": "skill=B"
+}

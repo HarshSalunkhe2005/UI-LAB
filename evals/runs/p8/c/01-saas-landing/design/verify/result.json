@@ -1,0 +1,255 @@
+{
+  "audit": {
+    "critical": 0,
+    "warning": 0,
+    "suggestion": 0
+  },
+  "gates": [
+    {
+      "gate": "console clean (both widths)",
+      "pass": true
+    },
+    {
+      "gate": "no horizontal overflow at 375",
+      "pass": true
+    },
+    {
+      "gate": "targets >= 44px at 375",
+      "pass": true
+    },
+    {
+      "gate": "one h1 and a main landmark",
+      "pass": true
+    },
+    {
+      "gate": "reduced-motion rule present",
+      "pass": true
+    },
+    {
+      "gate": "focus style present",
+      "pass": true
+    },
+    {
+      "gate": "no text collisions (1440 and 375)",
+      "pass": true
+    },
+    {
+      "gate": "no one-word-per-line wrapping",
+      "pass": true
+    },
+    {
+      "gate": "tables fit at 375, cells at least 60px",
+      "pass": true
+    },
+    {
+      "gate": "no headline highlight split across lines at 1440",
+      "pass": true
+    }
+  ],
+  "probe": {
+    "375": {
+      "viewport": 375,
+      "docWidth": 360,
+      "docHeight": 10805,
+      "hOverflow": false,
+      "interactive": 22,
+      "smallTargets": 0,
+      "smallSamples": [],
+      "collisions": 0,
+      "collisionSamples": [],
+      "imgsMissingAlt": 0,
+      "inputsUnlabelled": 0,
+      "hasMain": true,
+      "h1Count": 1,
+      "h1Lines": 3,
+      "hasReducedMotion": true,
+      "focusStyle": true,
+      "wrap": [],
+      "narrowCells": [],
+      "tableOverflow": [],
+      "highlightBreaks": [],
+      "bands": [],
+      "overlap": [],
+      "heads": [
+        {
+          "text": "Customers already told you what to build",
+          "y": 94
+        },
+        {
+          "text": "The same ask arrives in 99 different sen",
+          "y": 1000
+        },
+        {
+          "text": "What lands in the queue 4 of 99 tickets",
+          "y": 1310
+        },
+        {
+          "text": "What lands in your Monday digest 1 line",
+          "y": 1822
+        },
+        {
+          "text": "Five minutes to connect. Nothing to do a",
+          "y": 2305
+        },
+        {
+          "text": "Connect the desk you already use",
+          "y": 2502
+        },
+        {
+          "text": "Relay reads, separates and merges",
+          "y": 2892
+        },
+        {
+          "text": "One page lands in email and Slack",
+          "y": 3281
+        },
+        {
+          "text": "Open any number. Read the tickets.",
+          "y": 3724
+        },
+        {
+          "text": "Six jobs, each one a thing a PM now does",
+          "y": 4768
+        },
+        {
+          "text": "What product teams changed after a month",
+          "y": 6073
+        },
+        {
+          "text": "Priced by who reads the digest, not by t",
+          "y": 7057
+        },
+        {
+          "text": "Squad",
+          "y": 7428
+        },
+        {
+          "text": "Product org",
+          "y": 7917
+        },
+        {
+          "text": "Enterprise",
+          "y": 8424
+        },
+        {
+          "text": "What PMs ask before they connect anythin",
+          "y": 9036
+        },
+        {
+          "text": "Get next Monday's digest.",
+          "y": 9858
+        },
+        {
+          "text": "Product",
+          "y": 10539
+        },
+        {
+          "text": "Help",
+          "y": 10539
+        }
+      ]
+    },
+    "1440": {
+      "viewport": 1440,
+      "docWidth": 1425,
+      "docHeight": 8031,
+      "hOverflow": false,
+      "interactive": 26,
+      "smallTargets": 0,
+      "smallSamples": [],
+      "collisions": 0,
+      "collisionSamples": [],
+      "imgsMissingAlt": 0,
+      "inputsUnlabelled": 0,
+      "hasMain": true,
+      "h1Count": 1,
+      "h1Lines": 3,
+      "hasReducedMotion": true,
+      "focusStyle": true,
+      "wrap": [],
+      "narrowCells": [],
+      "tableOverflow": [],
+      "highlightBreaks": [],
+      "bands": [],
+      "overlap": [],
+      "heads": [
+        {
+          "text": "Customers already told you what to build",
+          "y": 138
+        },
+        {
+          "text": "The same ask arrives in 99 different sen",
+          "y": 771
+        },
+        {
+          "text": "What lands in the queue 4 of 99 tickets",
+          "y": 1042
+        },
+        {
+          "text": "What lands in your Monday digest 1 line",
+          "y": 1042
+        },
+        {
+          "text": "Five minutes to connect. Nothing to do a",
+          "y": 1652
+        },
+        {
+          "text": "Connect the desk you already use",
+          "y": 1918
+        },
+        {
+          "text": "Relay reads, separates and merges",
+          "y": 1918
+        },
+        {
+          "text": "One page lands in email and Slack",
+          "y": 1918
+        },
+        {
+          "text": "Open any number. Read the tickets.",
+          "y": 2477
+        },
+        {
+          "text": "Six jobs, each one a thing a PM now does",
+          "y": 3438
+        },
+        {
+          "text": "What product teams changed after a month",
+          "y": 4427
+        },
+        {
+          "text": "Priced by who reads the digest, not by t",
+          "y": 5321
+        },
+        {
+          "text": "Squad",
+          "y": 5752
+        },
+        {
+          "text": "Product org",
+          "y": 5752
+        },
+        {
+          "text": "Enterprise",
+          "y": 5752
+        },
+        {
+          "text": "What PMs ask before they connect anythin",
+          "y": 6529
+        },
+        {
+          "text": "Get next Monday's digest.",
+          "y": 7230
+        },
+        {
+          "text": "Product",
+          "y": 7765
+        },
+        {
+          "text": "Help",
+          "y": 7765
+        }
+      ]
+    }
+  }
+}

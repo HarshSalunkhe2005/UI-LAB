@@ -1,0 +1,13 @@
+# Which installed design plugins UI Lab now covers
+
+Checked 30 Nov 2026 against the installed copies (versions as cached on this machine). Licences read from each LICENSE file. "Covers" means UI Lab has an equivalent of the plugin's main guidance. "Safe to uninstall" is Y only when nothing the plugin does that you would miss is left out. I read each plugin's skill text or headings, not every file, and I did not run any of them.
+
+| Plugin | Licence | What it is | What UI Lab now covers | What UI Lab does not do | Safe to uninstall |
+|---|---|---|---|---|---|
+| frontend-design (Anthropic official) | Apache-2.0 | One short skill: subject-grounded design, typographic tells, a convergent-traits list, copy rules | Same ground: Gate 1 and 2 (brief, house style), `anti-slop.md`, `typography.md`, the new `craft-floor.md` section on words and restraint | Nothing material | **Y** |
+| taste-skill (Leonxlnx) | MIT | A large core skill (dials, anti-default rules, density, quotes, dark mode, scroll skeletons) plus variants: brutalist, minimalist, soft, redesign, image-to-code, image generation, brand kit | Dials, anti-default discipline, density, theme lock, reduced motion, redesign mode, 24 worlds, scroll patterns in the library | Image-generation and image-to-code workflows, brand kit, the Stitch variant | **Y** if you only use the core skill. **N** if you use its image or brand-kit variants. |
+| ui-ux-pro-max-skill (Next Level Builder) | MIT | A searchable data set (styles, palettes, font pairings, UX guidelines, charts, icons) with a search script and stack guides | Priority ordering of rules, accessibility and touch checks, 24 worlds with palettes and type pairs, 15 font pairings | The big lookup tables and the search script; stack-specific guides | **N** (UI Lab is procedural, not a data set) |
+| impeccable (pbakaus) | Apache-2.0 | A skill plus a CLI, hooks, a browser extension and live iteration, with many sub-commands (polish, critique, audit, animate, harden, adapt and others) | Gated procedure, critique mode, redesign mode, anti-slop catalogue, craft floor ideas, verification (Pro: one-command render and gates) | Sub-command playbooks per verb, live in-browser iteration, edit-time hooks, the CLI and extension | **N** |
+| figma, adobe and other design MCPs | n/a | Services that act on external accounts | n/a: a skill does not replace a service | n/a | **N/A** |
+
+Reading of the table: UI Lab can replace frontend-design outright and the core of taste-skill. It does not replace impeccable's tooling or ui-ux-pro-max's data lookups, and it is not trying to. If the goal is fewer plugins, uninstall frontend-design first. Keep impeccable if live iteration matters, and keep ui-ux-pro-max if you use its palette and font lookups.

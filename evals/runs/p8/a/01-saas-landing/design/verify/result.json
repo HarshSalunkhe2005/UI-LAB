@@ -1,0 +1,287 @@
+{
+  "audit": {
+    "critical": 0,
+    "warning": 0,
+    "suggestion": 0
+  },
+  "gates": [
+    {
+      "gate": "console clean (both widths)",
+      "pass": true
+    },
+    {
+      "gate": "no horizontal overflow at 375",
+      "pass": true
+    },
+    {
+      "gate": "targets >= 44px at 375",
+      "pass": true
+    },
+    {
+      "gate": "one h1 and a main landmark",
+      "pass": true
+    },
+    {
+      "gate": "reduced-motion rule present",
+      "pass": true
+    },
+    {
+      "gate": "focus style present",
+      "pass": true
+    },
+    {
+      "gate": "no text collisions (1440 and 375)",
+      "pass": true
+    },
+    {
+      "gate": "no one-word-per-line wrapping",
+      "pass": true
+    },
+    {
+      "gate": "tables fit at 375, cells at least 60px",
+      "pass": true
+    },
+    {
+      "gate": "no headline highlight split across lines at 1440",
+      "pass": true
+    }
+  ],
+  "probe": {
+    "375": {
+      "viewport": 375,
+      "docWidth": 360,
+      "docHeight": 11404,
+      "hOverflow": false,
+      "interactive": 19,
+      "smallTargets": 0,
+      "smallSamples": [],
+      "collisions": 0,
+      "collisionSamples": [],
+      "imgsMissingAlt": 0,
+      "inputsUnlabelled": 0,
+      "hasMain": true,
+      "h1Count": 1,
+      "h1Lines": 3,
+      "hasReducedMotion": true,
+      "focusStyle": true,
+      "wrap": [],
+      "narrowCells": [],
+      "tableOverflow": [],
+      "highlightBreaks": [],
+      "bands": [],
+      "overlap": [],
+      "heads": [
+        {
+          "text": "Every Monday, what customers actually as",
+          "y": 90
+        },
+        {
+          "text": "This is the whole product. Open a row.",
+          "y": 1316
+        },
+        {
+          "text": "Connect it once. Read it every Monday.",
+          "y": 2931
+        },
+        {
+          "text": "Connect a help desk",
+          "y": 3269
+        },
+        {
+          "text": "Relay groups what people asked",
+          "y": 3653
+        },
+        {
+          "text": "One page lands in your inbox",
+          "y": 4115
+        },
+        {
+          "text": "Six jobs Relay does so you do not.",
+          "y": 4557
+        },
+        {
+          "text": "Merges the same ask in different words",
+          "y": 4764
+        },
+        {
+          "text": "Counts accounts, not just tickets",
+          "y": 5012
+        },
+        {
+          "text": "Puts revenue next to the request",
+          "y": 5238
+        },
+        {
+          "text": "Keeps bugs out of the wish list",
+          "y": 5491
+        },
+        {
+          "text": "Shows what moved since last week",
+          "y": 5717
+        },
+        {
+          "text": "Links every number to its tickets",
+          "y": 5944
+        },
+        {
+          "text": "Product managers who stopped guessing.",
+          "y": 6274
+        },
+        {
+          "text": "Priced by who reads it, not by how many ",
+          "y": 7431
+        },
+        {
+          "text": "One team",
+          "y": 7806
+        },
+        {
+          "text": "Product org",
+          "y": 8294
+        },
+        {
+          "text": "Company",
+          "y": 8782
+        },
+        {
+          "text": "Questions PMs ask before they connect an",
+          "y": 9397
+        },
+        {
+          "text": "Know what customers want by Monday.",
+          "y": 10202
+        },
+        {
+          "text": "Product",
+          "y": 10953
+        },
+        {
+          "text": "Help",
+          "y": 10953
+        },
+        {
+          "text": "Start",
+          "y": 11174
+        }
+      ]
+    },
+    "1440": {
+      "viewport": 1440,
+      "docWidth": 1425,
+      "docHeight": 7449,
+      "hOverflow": false,
+      "interactive": 24,
+      "smallTargets": 0,
+      "smallSamples": [],
+      "collisions": 0,
+      "collisionSamples": [],
+      "imgsMissingAlt": 0,
+      "inputsUnlabelled": 0,
+      "hasMain": true,
+      "h1Count": 1,
+      "h1Lines": 3,
+      "hasReducedMotion": true,
+      "focusStyle": true,
+      "wrap": [],
+      "narrowCells": [],
+      "tableOverflow": [],
+      "highlightBreaks": [],
+      "bands": [],
+      "overlap": [],
+      "heads": [
+        {
+          "text": "Every Monday, what customers actually as",
+          "y": 114
+        },
+        {
+          "text": "This is the whole product. Open a row.",
+          "y": 932
+        },
+        {
+          "text": "Connect it once. Read it every Monday.",
+          "y": 2062
+        },
+        {
+          "text": "Connect a help desk",
+          "y": 2310
+        },
+        {
+          "text": "Relay groups what people asked",
+          "y": 2310
+        },
+        {
+          "text": "One page lands in your inbox",
+          "y": 2310
+        },
+        {
+          "text": "Six jobs Relay does so you do not.",
+          "y": 2957
+        },
+        {
+          "text": "Merges the same ask in different words",
+          "y": 3203
+        },
+        {
+          "text": "Counts accounts, not just tickets",
+          "y": 3326
+        },
+        {
+          "text": "Puts revenue next to the request",
+          "y": 3424
+        },
+        {
+          "text": "Keeps bugs out of the wish list",
+          "y": 3548
+        },
+        {
+          "text": "Shows what moved since last week",
+          "y": 3645
+        },
+        {
+          "text": "Links every number to its tickets",
+          "y": 3743
+        },
+        {
+          "text": "Product managers who stopped guessing.",
+          "y": 4072
+        },
+        {
+          "text": "Priced by who reads it, not by how many ",
+          "y": 4853
+        },
+        {
+          "text": "One team",
+          "y": 5205
+        },
+        {
+          "text": "Product org",
+          "y": 5205
+        },
+        {
+          "text": "Company",
+          "y": 5205
+        },
+        {
+          "text": "Questions PMs ask before they connect an",
+          "y": 5896
+        },
+        {
+          "text": "Know what customers want by Monday.",
+          "y": 6627
+        },
+        {
+          "text": "Product",
+          "y": 7141
+        },
+        {
+          "text": "Help",
+          "y": 7141
+        },
+        {
+          "text": "Start",
+          "y": 7141
+        }
+      ]
+    }
+  }
+}

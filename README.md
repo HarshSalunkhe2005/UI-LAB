@@ -36,7 +36,7 @@ The skill's source is in [`skill/ui-lab`](skill/ui-lab); `npm run skill` builds 
 Tested blind: plain Sonnet against Sonnet with the skill on the same briefs, judged by one Opus and one Sonnet reviewer who only see screenshots. A pair counts as a skill win only if both prefer it.
 
 - **Across eight briefs the skill won 6, tied 2 and lost 0.** It wins on specific, dense or structured work: an analytics dashboard, a restaurant site, a developer portfolio, a docs page, a product page and a redesign of a generic landing page.
-- **It is not better than plain Sonnet on generic marketing landing pages or mobile app screens.** In the latest re-run (three builds of each, after adding the one-command verification), the SaaS landing page got 0 wins, 1 tie and 2 losses, and so did the app screen. The reviewers preferred the plainer, more finished page. On those briefs the skill's pages were more distinctive but less polished.
+- **It is not clearly better than plain Sonnet on generic marketing landing pages or mobile app screens.** Over two earlier re-runs the SaaS landing page got 2 non-losses in 6 and the app screen 3 in 6; the reviewers preferred the plainer, more finished page. After the 2026 research upgrades (Phase 8) the SaaS page got 1 win, 1 tie and 1 loss in three builds, the first time it met the bar, but that is three samples with close votes and one visible font defect. The app screen has not been re-run.
 - **Variance is high.** The same prompt gives a win, a tie and a loss in different runs, and most votes are close.
 - **Three pages from one brief still look alike.** Reviewers rate three runs of the same landing page brief as one direction in three costumes, mostly because the brief itself suggests the layout.
 

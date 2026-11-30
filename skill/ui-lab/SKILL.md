@@ -129,6 +129,7 @@ Output is `templates/critique-report.md`, filled. Rules:
 | Dashboard, admin tool, table, editor, any dense screen | `references/dense-ui.md` |
 | Choosing fonts, setting a type scale | `references/typography.md` |
 | Choosing or checking colour, building dark mode | `references/color.md` |
+| After the direction is chosen, before the first slice, and again at Gate 5 | `references/craft-floor.md` |
 | Anything moves, scrolls, loads or transitions | `references/motion.md` |
 | Forms, focus, contrast, keyboard, screen readers | `references/accessibility.md` |
 | Something fails verification or renders wrong | `references/fixes.md` |

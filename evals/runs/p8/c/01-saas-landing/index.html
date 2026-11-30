@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relay: a weekly digest of what customers are asking your product team for</title>
+<meta name="description" content="Relay reads your support tickets and sends product managers one Monday digest: the requests customers actually make, ranked by how many asked, with the tickets behind every count.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --surface:#fafbfd; --surface-raised:#eef0f5; --ink:#0b0d12; --ink-muted:#4a4f5c;
+  --accent:#2332e0; --accent-deep:#18239e; --accent-ink:#ffffff; --border:#0b0d12;
+  --on-accent-muted:#dfe3ff; --on-ink-muted:#b9bfce;
+  --font-display:'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --font-text:'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --font-quote:'Newsreader',Georgia,'Times New Roman',serif;
+  --step--1:.8125rem; --step-0:1.0625rem; --step-1:1.5rem; --step-2:2.5rem;
+  --step-3:clamp(2.25rem,5vw,4.5rem); --step-4:clamp(4.5rem,9vw,8.5rem);
+  --space-1:4px; --space-2:8px; --space-3:16px; --space-4:24px; --space-5:48px; --space-6:96px;
+  --radius:0; --dur-fast:120ms; --dur:300ms; --ease:cubic-bezier(.2,.7,.2,1);
+  --gutter:clamp(16px,4vw,40px);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--surface);color:var(--ink);font:400 var(--step-0)/1.55 var(--font-text);-webkit-font-smoothing:antialiased}
+.n,.price,.fig-num,.tally,.mini .n,.ask .rank,.m,cite,.jobs .out{font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul,ol,figure,blockquote,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:1360px;margin:0 auto;padding:0 var(--gutter)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.on-dark :focus-visible,.explorer :focus-visible{outline-color:#fff}
+.skip{position:absolute;left:8px;top:-80px;z-index:30;display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 16px;background:#fff;color:var(--ink);font-weight:800;border:3px solid var(--ink)}
+.skip:focus{top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{font-family:var(--font-display);letter-spacing:-.03em;line-height:1.02}
+h2{font-size:var(--step-3);font-weight:800;text-wrap:balance}
+h3{font-size:var(--step-1);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.lede{font-size:clamp(1.0625rem,1.6vw,1.3125rem);line-height:1.45;max-width:36em}
+.muted{color:var(--ink-muted)}
+section{position:relative}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;background:var(--accent);color:var(--accent-ink);font:800 1.0625rem/1 var(--font-display);text-decoration:none;border:0;border-radius:0;cursor:pointer;transition:background var(--dur-fast) var(--ease)}
+.btn:hover{background:var(--accent-deep)}
+.btn.light{background:#fff;color:var(--ink)}
+.btn.light:hover{background:#dfe3ff}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.tlink{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.tlink:hover{color:var(--accent)}
+
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:2px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:800 1.5rem/1 var(--font-display);letter-spacing:-.04em;text-decoration:none}
+.brand svg{width:26px;height:26px}
+nav ul{display:flex;align-items:center;gap:4px}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-weight:600;text-decoration:none}
+nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+nav a.cta{background:var(--accent);color:#fff;font-weight:800;margin-left:8px}
+nav a.cta:hover{background:var(--accent-deep);text-decoration:none}
+.menu-btn{display:none;min-height:44px;min-width:44px;padding:0 14px;background:none;border:2px solid var(--ink);font:800 .9375rem var(--font-display);color:var(--ink);cursor:pointer}
+
+/* hero */
+.hero{padding:clamp(28px,5vw,72px) 0 clamp(40px,6vw,88px);background:
+  repeating-linear-gradient(90deg,transparent 0 calc(100%/12 - 1px),rgba(11,13,18,.07) calc(100%/12 - 1px) calc(100%/12)) 0 0/100% 100% no-repeat}
+.hero h1{grid-column:1/8;font-size:clamp(2.1rem,5.1vw,4.75rem);font-weight:800;letter-spacing:-.045em;line-height:.98}
+.hero .lede{grid-column:1/7;margin-top:24px}
+.hero .actions{grid-column:1/8;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:28px}
+.hero .guard{grid-column:1/7;margin-top:12px;font-size:var(--step--1);color:var(--ink-muted)}
+.hero-copy{grid-column:1/8;grid-row:1}
+.hero-copy .actions,.hero-copy .lede,.hero-copy .guard,.hero-copy h1{grid-column:auto}
+.hero-fig{grid-column:8/13;grid-row:1;align-self:end;border-top:6px solid var(--ink)}
+.fig-num{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 16px;padding-top:8px}
+.fig-num b{font:800 var(--step-4)/.9 var(--font-display);letter-spacing:-.06em}
+.fig-num span.arrow{font:800 var(--step-2)/1 var(--font-display);color:var(--accent)}
+.fig-num b.five{color:var(--accent)}
+.fig-claim{font-size:var(--step--1);font-weight:600;margin:8px 0 16px;color:var(--ink-muted)}
+.mini{border-top:2px solid var(--ink)}
+.mini li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid #c5c9d4;font-size:.9375rem}
+.mini li span:first-child{font-weight:600}
+.mini .n{font-weight:800}
+.mini .bar{grid-column:1/-1;height:6px;background:#dde0ea}
+.mini .bar i{display:block;height:100%;background:var(--accent);transform-origin:left}
+.mini-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:var(--step--1);color:var(--ink-muted);padding-top:4px}
+
+/* split */
+.split{background:var(--surface-raised);padding:clamp(48px,7vw,104px) 0;border-top:2px solid var(--ink)}
+.split h2{grid-column:1/9}
+.split .sub{grid-column:1/8;margin-top:16px}
+.split .cols{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px);margin-top:48px;align-items:stretch}
+.split .before{grid-column:1/7}
+.split .after{grid-column:7/13}
+.split h3{padding-bottom:12px;border-bottom:4px solid var(--ink);display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.split h3 small{font:600 var(--step--1)/1 var(--font-text);letter-spacing:0;color:var(--ink-muted)}
+.tix li{padding:16px 0;border-bottom:1px solid #b7bccb}
+.tix q{display:block;font:400 1.1875rem/1.4 var(--font-quote);quotes:none}
+.tix cite{display:block;margin-top:4px;font:600 var(--step--1)/1.3 var(--font-text);font-style:normal;color:var(--ink-muted)}
+.line{padding:20px 0;border-bottom:1px solid #b7bccb}
+.line.top1{background:var(--ink);color:#fff;padding:20px;border:0;margin-top:0}
+.line .t{font:800 1.375rem/1.15 var(--font-display);letter-spacing:-.02em}
+.line .m{font-size:.9375rem;margin-top:6px;color:var(--ink-muted)}
+.line.top1 .m{color:var(--on-ink-muted)}
+.after .foot{margin-top:16px;font-weight:600}
+
+/* how */
+.how{padding:clamp(56px,8vw,120px) 0;border-top:2px solid var(--ink)}
+.how h2{grid-column:1/9}
+.steps{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(32px,5vw,64px);border-top:6px solid var(--ink)}
+.steps li{padding:24px clamp(12px,2vw,28px) 8px 0;display:flex;flex-direction:column;gap:12px}
+.steps li+li{padding-left:clamp(12px,2vw,28px);border-left:2px solid var(--ink)}
+.steps .when{font:800 var(--step--1)/1 var(--font-display);letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.steps p{color:var(--ink-muted);max-width:30em}
+.steps svg{width:100%;height:auto;max-height:150px;margin-top:auto;padding-top:16px}
+
+/* explorer */
+.explorer{background:var(--accent);color:#fff;padding:clamp(48px,7vw,112px) 0}
+.explorer h2{grid-column:1/8}
+.explorer .intro{grid-column:1/7;margin-top:16px;color:var(--on-accent-muted);font-size:1.125rem}
+.explorer .ctrl{grid-column:1/-1;margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-content:space-between;border-top:4px solid #fff;padding-top:16px}
+.ctrl legend{float:left;margin:0 16px 0 0;padding:0;font-weight:600;line-height:44px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid #fff}
+.seg label{position:relative;display:flex;align-items:center;min-height:44px;padding:0 18px;font-weight:600;cursor:pointer}
+.seg label+label{border-left:2px solid #fff}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.seg label:has(input:checked){background:#fff;color:var(--accent);font-weight:800}
+.seg label:has(input:focus-visible){outline:3px solid #fff;outline-offset:3px}
+.tally{font-weight:600;color:var(--on-accent-muted)}
+.tally b{color:#fff;font-weight:800}
+.asks{grid-column:1/-1}
+.ask{border-bottom:2px solid rgba(255,255,255,.35)}
+.ask>button{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(120px,38%) 72px 24px;align-items:center;gap:0 16px;width:100%;min-height:68px;padding:12px 0;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.ask>button:hover .name{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.ask .rank{font:800 var(--step-1)/1 var(--font-display)}
+.ask .name{font:800 clamp(1.1875rem,2vw,1.625rem)/1.15 var(--font-display);letter-spacing:-.02em}
+.ask .track{height:14px;background:rgba(255,255,255,.22)}
+.ask .track i{display:block;height:100%;background:#fff;transform-origin:left;transition:transform var(--dur) var(--ease)}
+.ask .n{font:800 var(--step-1)/1 var(--font-display);text-align:right}
+.ask .chev{width:16px;height:16px;transition:transform var(--dur-fast) var(--ease)}
+.ask>button[aria-expanded=true] .chev{transform:rotate(180deg)}
+.panel{background:var(--accent-deep);padding:20px clamp(12px,2vw,28px) 24px;margin-bottom:12px}
+.panel p.k{font-size:var(--step--1);font-weight:600;color:var(--on-accent-muted);margin-bottom:8px}
+.panel ul li{padding:12px 0;border-top:1px solid rgba(255,255,255,.3)}
+.panel q{display:block;font:400 1.1875rem/1.4 var(--font-quote);quotes:none}
+.panel cite{display:block;margin-top:4px;font:600 var(--step--1)/1.3 var(--font-text);font-style:normal;color:var(--on-accent-muted)}
+.panel .split2{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:12px;font-weight:600;font-size:.9375rem}
+.explorer .hint{grid-column:1/-1;margin-top:20px;color:var(--on-accent-muted);font-size:var(--step--1)}
+
+/* features */
+.feat{padding:clamp(56px,8vw,120px) 0;border-bottom:2px solid var(--ink)}
+.feat h2{grid-column:1/9}
+.jobs{grid-column:1/-1;margin-top:clamp(28px,4vw,56px);border-top:6px solid var(--ink)}
+.jobs .head,.jobs .row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px)}
+.jobs .head{padding:12px 0;font-size:var(--step--1);font-weight:800;text-transform:uppercase;letter-spacing:.05em;border-bottom:2px solid var(--ink);color:var(--ink-muted)}
+.jobs .row{padding:22px 0;border-bottom:1px solid #b7bccb}
+.jobs .job{grid-column:1/5;font:800 1.375rem/1.15 var(--font-display);letter-spacing:-.02em}
+.jobs .in{grid-column:5/9;font:400 1.0625rem/1.4 var(--font-quote);color:var(--ink-muted)}
+.jobs .out{grid-column:9/13;font-weight:600}
+.jobs .head .c1{grid-column:1/5}.jobs .head .c2{grid-column:5/9}.jobs .head .c3{grid-column:9/13}
+.jobs .lab{display:none}
+
+/* proof */
+.proof{background:var(--ink);color:#fff;padding:clamp(56px,8vw,120px) 0}
+.proof h2{grid-column:1/9;color:#fff}
+.big{grid-column:1/8;margin-top:clamp(28px,4vw,56px)}
+.big blockquote{font:400 clamp(1.5rem,2.8vw,2.5rem)/1.22 var(--font-quote);letter-spacing:-.01em}
+.who{margin-top:24px;font-weight:600}
+.who b{display:block;font-size:1.125rem;font-weight:800}
+.who span{color:var(--on-ink-muted);font-size:.9375rem}
+.who .outcome{color:var(--ink);font-size:1rem}
+.outcome{display:inline-block;margin-top:20px;background:#fff;color:var(--ink);padding:10px 14px;font-weight:800}
+.more{grid-column:9/13;margin-top:clamp(28px,4vw,56px);display:grid;align-content:start;border-top:6px solid #fff}
+.more figure{padding:22px 0;border-bottom:1px solid #4b5163}
+.more blockquote{font:400 1.3125rem/1.3 var(--font-quote)}
+.more figcaption{margin-top:12px;font-size:.9375rem;color:var(--on-ink-muted)}
+.more figcaption b{color:#fff}
+
+/* pricing */
+.pricing{padding:clamp(56px,8vw,120px) 0}
+.pricing h2{grid-column:1/9}
+.pricing .sub{grid-column:1/8;margin-top:16px}
+.bill{grid-column:1/-1;margin-top:32px}
+.bill .seg{border-color:var(--ink)}
+.bill .seg label+label{border-color:var(--ink)}
+.bill .seg label:has(input:checked){background:var(--ink);color:#fff}
+.bill .seg label:has(input:focus-visible){outline-color:var(--accent)}
+.plans{grid-column:1/-1;margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:6px solid var(--ink)}
+.plan{padding:24px clamp(12px,2vw,28px) 32px 0;display:flex;flex-direction:column;gap:14px}
+.plan+.plan{padding-left:clamp(12px,2vw,28px);border-left:2px solid var(--ink)}
+.plan h3{font-size:1.75rem}
+.plan .for{color:var(--ink-muted);min-height:4.6em}
+.price{font:800 clamp(3rem,5vw,4.25rem)/1 var(--font-display);letter-spacing:-.05em}
+.price small{font:600 .9375rem var(--font-text);letter-spacing:0;color:var(--ink-muted)}
+.plan ul{border-top:1px solid #b7bccb}
+.plan li{padding:9px 0 9px 22px;border-bottom:1px solid #d3d6df;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:17px;width:10px;height:10px;background:var(--accent)}
+.plan .btn{margin-top:auto}
+.plan.ent .price{font-size:clamp(2.25rem,3.6vw,3.25rem);line-height:1.2}
+.pricing .note{grid-column:1/-1;margin-top:20px;font-size:.9375rem;color:var(--ink-muted)}
+
+/* faq */
+.faq{background:var(--surface-raised);padding:clamp(56px,8vw,120px) 0;border-top:2px solid var(--ink)}
+.faq h2{grid-column:1/6}
+.faq .qs{grid-column:6/13}
+.faq details{border-top:2px solid var(--ink)}
+.faq details:last-child{border-bottom:2px solid var(--ink)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:14px 0;font:800 1.25rem/1.2 var(--font-display);letter-spacing:-.015em;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 2rem/1 var(--font-display);flex:none}
+.faq details[open] summary::after{content:"\2212"}
+.faq summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.faq details p{margin:0 0 20px;max-width:58ch;color:var(--ink-muted)}
+
+/* close + footer */
+.close{background:var(--ink);color:#fff;padding:clamp(56px,8vw,120px) 0 clamp(32px,4vw,48px)}
+.close h2{grid-column:1/8;color:#fff;font-size:clamp(2.4rem,6vw,5.5rem);letter-spacing:-.045em}
+.close .lede{grid-column:1/7;margin-top:20px;color:var(--on-ink-muted)}
+form.start{grid-column:1/9;margin-top:36px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.fld{flex:1 1 280px;min-width:0}
+.fld label{display:block;font-weight:600;margin-bottom:8px}
+.fld input{width:100%;min-height:52px;padding:0 16px;background:#fff;color:var(--ink);border:3px solid #fff;border-radius:0;font:400 1.0625rem var(--font-text)}
+.fld input:focus-visible{outline:3px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+.fld input[aria-invalid=true]{border-color:#ff8f8f}
+.err{margin-top:8px;color:#ffb4b4;font-weight:600;min-height:1.55em}
+form.start .btn{margin-top:32px}
+.ok{grid-column:1/9;margin-top:36px;border:3px solid #fff;padding:20px 24px}
+.ok b{font:800 1.375rem var(--font-display)}
+.fine{grid-column:1/-1;margin-top:12px;font-size:var(--step--1);color:var(--on-ink-muted)}
+footer.foot{background:var(--ink);color:#fff;border-top:1px solid #3a3f4e}
+footer .wrap{padding-top:40px;padding-bottom:40px}
+footer .cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:28px}
+footer .about{grid-column:1/6}
+footer .about .brand{color:#fff}
+footer .about p{margin-top:12px;color:var(--on-ink-muted);font-size:.9375rem;max-width:30em}
+footer .colm{grid-column:span 2}
+footer .colm:nth-of-type(2){grid-column:7/9}
+footer h3{font-size:var(--step--1);letter-spacing:.06em;text-transform:uppercase;color:var(--on-ink-muted);margin-bottom:6px;font-weight:800}
+footer .colm a{display:flex;align-items:center;min-height:44px;text-decoration:none;white-space:nowrap}
+footer .colm a:hover{text-decoration:underline;text-underline-offset:4px}
+footer .base{margin-top:32px;padding-top:20px;border-top:1px solid #3a3f4e;color:var(--on-ink-muted);font-size:var(--step--1)}
+
+@media (max-width:900px){
+  .hero h1,.hero .lede,.hero .actions,.hero .guard,.hero-copy{grid-column:1/-1}
+  .hero-fig{grid-column:1/-1;grid-row:auto;margin-top:36px}
+  .hero{background:none}
+  .split h2,.split .sub,.how h2,.feat h2,.proof h2,.pricing h2,.pricing .sub,.explorer h2,.explorer .intro,.close h2,.close .lede,form.start,.ok,.faq h2{grid-column:1/-1}
+  .split .before,.split .after{grid-column:1/-1}
+  .split .after{margin-top:40px}
+  .steps{grid-template-columns:1fr}
+  .steps li,.steps li+li{padding:24px 0;border-left:0}
+  .steps li+li{border-top:2px solid var(--ink)}
+  .steps svg{max-height:130px}
+  .big,.more{grid-column:1/-1}
+  .plans{grid-template-columns:1fr}
+  .plan,.plan+.plan{padding:24px 0 32px;border-left:0}
+  .plan+.plan{border-top:2px solid var(--ink)}
+  .plan .for{min-height:0}
+  .faq .qs{grid-column:1/-1;margin-top:28px}
+  footer .about{grid-column:1/-1}
+  footer .colm,footer .colm:nth-of-type(2){grid-column:span 6}
+  .jobs .head{display:none}
+  .jobs .row{display:block;padding:20px 0}
+  .jobs .job,.jobs .in,.jobs .out{display:block}
+  .jobs .in{margin-top:8px}
+  .jobs .out{margin-top:8px}
+  .jobs .lab{display:inline;font:800 .75rem var(--font-display);text-transform:uppercase;letter-spacing:.05em;color:var(--accent);margin-right:6px;font-style:normal}
+  .ask>button{grid-template-columns:32px minmax(0,1fr) 56px 20px;grid-template-areas:"r nm n c" ". tr tr tr";row-gap:10px;gap:0 12px}
+  .ask .rank{grid-area:r}.ask .name{grid-area:nm}.ask .n{grid-area:n}.ask .chev{grid-area:c}.ask .track{grid-area:tr;grid-column:2/-1}
+  .ctrl legend{float:none;display:block;width:100%;line-height:1.3;margin-bottom:8px}
+  .seg label{padding:0 14px}
+}
+@media (max-width:760px){
+  .menu-btn{display:inline-flex;align-items:center}
+  nav{position:absolute;left:0;right:0;top:100%;background:var(--surface);border-bottom:2px solid var(--ink)}
+  .js nav[data-open=false]{display:none}
+  nav ul{flex-direction:column;align-items:stretch;gap:0;padding:8px var(--gutter) 16px}
+  nav a{min-height:52px;padding:0;border-bottom:1px solid #c5c9d4}
+  nav a.cta{margin:12px 0 0;justify-content:center;border:0}
+  .hero .actions .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Relay, back to top">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><rect x="0" y="0" width="26" height="26" fill="#2332e0"/><path d="M5 19V7h8.2a4.2 4.2 0 0 1 1.4 8.2L19 19h-3.4l-3.8-3.4H8V19z M8 10v3h5a1.5 1.5 0 0 0 0-3z" fill="#fff" fill-rule="evenodd"/></svg>
+      Relay
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sitenav" id="menubtn">Menu</button>
+    <nav id="sitenav" aria-label="Main" data-open="false">
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#digest">The digest</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a class="cta" href="#start">Start free</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap grid">
+    <div class="hero-copy">
+      <h1>Customers already told you what to build. Relay counts.</h1>
+      <p class="lede">Every Monday, one page for product managers: the requests buried in last week's support tickets, merged, ranked by how many customers asked, with the tickets behind every number.</p>
+      <div class="actions">
+        <a class="btn" href="#start">Connect your help desk</a>
+        <a class="tlink" href="#digest">See a real digest</a>
+      </div>
+      <p class="guard">Read-only connection. 14-day trial, no card. Setup takes about five minutes.</p>
+    </div>
+    <aside class="hero-fig" aria-label="Last week's digest in numbers">
+      <div class="fig-num" aria-label="1,847 tickets read, 5 requests found">
+        <b>1,847</b><span class="arrow" aria-hidden="true">&rarr;</span><b class="five">5</b>
+      </div>
+      <p class="fig-claim">Tickets read, week of 23 Nov, and the five asks that explain 353 of them.</p>
+      <ol class="mini" id="mini"></ol>
+      <div class="mini-foot"><span>Customers asking, all segments</span><a class="tlink" href="#digest">Open the numbers</a></div>
+    </aside>
+  </div>
+</section>
+
+<section class="split" aria-labelledby="split-h">
+  <div class="wrap grid">
+    <h2 id="split-h">The same ask arrives in 99 different sentences.</h2>
+    <p class="sub lede muted">Support sees every one. Product sees a queue. Relay does the merging a PM would do on a Sunday night, then shows its work.</p>
+    <div class="cols">
+      <div class="before">
+        <h3>What lands in the queue <small>4 of 99 tickets</small></h3>
+        <ul class="tix">
+          <li><q>Can I get the usage report as a spreadsheet every Monday without clicking export?</q><cite>#48213 &middot; Business plan</cite></li>
+          <li><q>our finance team keeps asking me to download the csv by hand</q><cite>#48907 &middot; Pro plan</cite></li>
+          <li><q>Is there a schedule or API for exports? Doing this weekly is painful.</q><cite>#49102 &middot; Enterprise</cite></li>
+          <li><q>export to excel on a timer??</q><cite>#49377 &middot; Pro plan</cite></li>
+        </ul>
+      </div>
+      <div class="after">
+        <h3>What lands in your Monday digest <small>1 line</small></h3>
+        <div class="line top1"><div class="t">Scheduled CSV export</div><div class="m">99 customers asked &middot; 38 Enterprise, 61 self-serve &middot; up from 76 the week before</div></div>
+        <div class="line"><div class="t">SSO with Okta group sync</div><div class="m">77 customers asked &middot; 74 of them Enterprise &middot; 3 renewals mention it</div></div>
+        <p class="foot">Every line opens to the tickets it was built from.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how" aria-labelledby="how-h">
+  <div class="wrap grid">
+    <h2 id="how-h">Five minutes to connect. Nothing to do after.</h2>
+    <ol class="steps">
+      <li>
+        <span class="when">Today, 5 minutes</span>
+        <h3>Connect the desk you already use</h3>
+        <p>Zendesk, Intercom, Help Scout or Freshdesk. Relay gets read access and nothing else. It cannot reply, tag or close a ticket.</p>
+        <svg viewBox="0 0 300 120" role="img" aria-label="A help desk connected to Relay by a read-only link"><rect x="4" y="30" width="96" height="60" fill="none" stroke="#0b0d12" stroke-width="3"/><text x="52" y="66" text-anchor="middle" font-family="Schibsted Grotesk,system-ui,sans-serif" font-weight="800" font-size="15" fill="#0b0d12">Help desk</text><rect x="200" y="30" width="96" height="60" fill="#2332e0"/><text x="248" y="66" text-anchor="middle" font-family="Schibsted Grotesk,system-ui,sans-serif" font-weight="800" font-size="15" fill="#fff">Relay</text><path d="M104 60h92" stroke="#0b0d12" stroke-width="3"/><path d="M186 50l12 10-12 10" fill="none" stroke="#0b0d12" stroke-width="3"/><text x="150" y="44" text-anchor="middle" font-family="Schibsted Grotesk,system-ui,sans-serif" font-weight="600" font-size="12" fill="#4a4f5c">read-only</text></svg>
+      </li>
+      <li>
+        <span class="when">Every night</span>
+        <h3>Relay reads, separates and merges</h3>
+        <p>Bugs and how-to questions are set aside. Feature asks are merged by meaning, so "export to excel" and "download as CSV" count as one request.</p>
+        <svg viewBox="0 0 300 120" role="img" aria-label="Many scattered tickets merging into one request"><g fill="#0b0d12"><rect x="6" y="8" width="52" height="10"/><rect x="22" y="30" width="62" height="10"/><rect x="4" y="52" width="48" height="10"/><rect x="30" y="74" width="66" height="10"/><rect x="10" y="96" width="54" height="10"/></g><g stroke="#0b0d12" stroke-width="2" fill="none"><path d="M60 13 L196 60"/><path d="M86 35 L196 60"/><path d="M54 57 L196 60"/><path d="M98 79 L196 60"/><path d="M66 101 L196 60"/></g><rect x="196" y="36" width="100" height="48" fill="#2332e0"/><text x="246" y="58" text-anchor="middle" font-family="Schibsted Grotesk,system-ui,sans-serif" font-weight="800" font-size="13" fill="#fff">Scheduled</text><text x="246" y="74" text-anchor="middle" font-family="Schibsted Grotesk,system-ui,sans-serif" font-weight="800" font-size="13" fill="#fff">CSV export</text></svg>
+      </li>
+      <li>
+        <span class="when">Monday, 08:00 your time</span>
+        <h3>One page lands in email and Slack</h3>
+        <p>Five to ten asks, ranked, with the week-on-week move and who is asking. Click a number to read the tickets. Forward it to your lead as is.</p>
+        <svg viewBox="0 0 300 120" role="img" aria-label="A ranked digest with bars of decreasing length"><rect x="4" y="4" width="292" height="112" fill="none" stroke="#0b0d12" stroke-width="3"/><g font-family="Schibsted Grotesk,system-ui,sans-serif" font-weight="800" font-size="13" fill="#0b0d12"><text x="16" y="34">1</text><text x="16" y="62">2</text><text x="16" y="90">3</text></g><rect x="36" y="22" width="190" height="16" fill="#2332e0"/><rect x="36" y="50" width="148" height="16" fill="#0b0d12"/><rect x="36" y="78" width="134" height="16" fill="#0b0d12"/><g font-family="Schibsted Grotesk,system-ui,sans-serif" font-weight="800" font-size="13" fill="#0b0d12"><text x="234" y="35">99</text><text x="192" y="63">77</text><text x="178" y="91">70</text></g></svg>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="explorer" id="digest" aria-labelledby="digest-h">
+  <div class="wrap grid">
+    <h2 id="digest-h">Open any number. Read the tickets.</h2>
+    <p class="intro">This is last week's digest for a 210-person company: 1,847 tickets, 353 of them feature asks. Pick a segment and the ranking is recounted. Open a line to read what customers wrote.</p>
+    <fieldset class="ctrl">
+      <div>
+        <legend>Who asked</legend>
+        <div class="seg" role="radiogroup" aria-label="Who asked">
+          <label><input type="radio" name="seg" value="all" checked>All customers</label>
+          <label><input type="radio" name="seg" value="ent">Enterprise</label>
+          <label><input type="radio" name="seg" value="self">Self-serve</label>
+        </div>
+      </div>
+      <p class="tally" id="tally" aria-live="polite"></p>
+    </fieldset>
+    <ol class="asks" id="asks"></ol>
+    <p class="hint">Counts are customers, not tickets: one customer who wrote three times counts once.</p>
+  </div>
+</section>
+
+<section class="feat" id="features" aria-labelledby="feat-h">
+  <div class="wrap grid">
+    <h2 id="feat-h">Six jobs, each one a thing a PM now does by hand.</h2>
+    <div class="jobs" role="table" aria-label="What Relay does">
+      <div class="head" role="row"><span class="c1" role="columnheader">The job</span><span class="c2" role="columnheader">What goes in</span><span class="c3" role="columnheader">What comes out</span></div>
+      <div class="row" role="row"><span class="job" role="cell">Merges one ask written many ways</span><span class="in" role="cell"><i class="lab">In</i>"export to excel", "csv on a timer", "spreadsheet every Monday?"</span><span class="out" role="cell"><i class="lab">Out</i>One request with a customer count</span></div>
+      <div class="row" role="row"><span class="job" role="cell">Sorts asks from bugs and how-to questions</span><span class="in" role="cell"><i class="lab">In</i>1,847 tickets in a week</span><span class="out" role="cell"><i class="lab">Out</i>353 feature asks. The rest are labelled and left out</span></div>
+      <div class="row" role="row"><span class="job" role="cell">Shows who is asking</span><span class="in" role="cell"><i class="lab">In</i>Plan and account fields already in your desk</span><span class="out" role="cell"><i class="lab">Out</i>Enterprise and self-serve split on every line</span></div>
+      <div class="row" role="row"><span class="job" role="cell">Tracks the week-on-week move</span><span class="in" role="cell"><i class="lab">In</i>Eight weeks of history on day one</span><span class="out" role="cell"><i class="lab">Out</i>"Slack notifications: 59, up 14"</span></div>
+      <div class="row" role="row"><span class="job" role="cell">Links every count to its tickets</span><span class="in" role="cell"><i class="lab">In</i>Your lead asking "where does 99 come from?"</span><span class="out" role="cell"><i class="lab">Out</i>The ticket list, one click away</span></div>
+      <div class="row" role="row"><span class="job" role="cell">Keeps customers anonymous in the digest</span><span class="in" role="cell"><i class="lab">In</i>Names, emails, company names</span><span class="out" role="cell"><i class="lab">Out</i>"Enterprise customer, 120 seats". Originals stay in your desk</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="proof on-dark" aria-labelledby="proof-h">
+  <div class="wrap grid">
+    <h2 id="proof-h">What product teams changed after a month of Mondays.</h2>
+    <figure class="big">
+      <blockquote>I used to lose Sunday night to Zendesk and a spreadsheet. Now the page is waiting on Monday, and when my VP challenges a number I click down to the tickets in front of her.</blockquote>
+      <figcaption class="who"><b>Priya Raman</b><span>Head of Product, Ledgerline &middot; 210 people</span><br><span class="outcome">Roadmap prep: a Sunday evening down to 40 minutes</span></figcaption>
+    </figure>
+    <div class="more">
+      <figure>
+        <blockquote>We dropped a feature we were sure about. The count was 6, not 60.</blockquote>
+        <figcaption><b>Tomas Berg</b>, Senior PM, Fieldnote &middot; 85 people</figcaption>
+      </figure>
+      <figure>
+        <blockquote>Sales stopped saying "everyone wants SSO groups". Now they send me the number.</blockquote>
+        <figcaption><b>Aisha Okafor</b>, Product Lead, Northgate Freight Software &middot; 320 people</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing" aria-labelledby="price-h">
+  <div class="wrap grid">
+    <h2 id="price-h">Priced by who reads the digest, not by ticket volume.</h2>
+    <p class="sub lede muted">Every plan starts with a 14-day trial and no card. Cancel from the billing page whenever you like.</p>
+    <fieldset class="bill">
+      <legend class="sr">Billing period</legend>
+      <div class="seg" role="radiogroup" aria-label="Billing period">
+        <label><input type="radio" name="bill" value="1" checked>Monthly</label>
+        <label><input type="radio" name="bill" value="0.833">Yearly, 2 months free</label>
+      </div>
+    </fieldset>
+    <ul class="plans">
+      <li class="plan">
+        <h3>Squad</h3>
+        <p class="for">One product team on one help desk, up to about 150 people at the company. For the PM who wants the Monday page and nothing else.</p>
+        <p class="price" data-base="149"><span class="amt">$149</span> <small>/ month</small></p>
+        <ul><li>Up to 5 readers</li><li>1 help desk, 5,000 tickets a month</li><li>Email and Slack delivery</li></ul>
+        <a class="btn ghost" href="#start">Start free<span class="sr"> on Squad</span></a>
+      </li>
+      <li class="plan">
+        <h3>Product org</h3>
+        <p class="for">Several teams who share one support queue and argue over whose ask is bigger. 150 to 500 people.</p>
+        <p class="price" data-base="449"><span class="amt">$449</span> <small>/ month</small></p>
+        <ul><li>Up to 40 readers</li><li>3 help desks, 30,000 tickets a month</li><li>Enterprise and self-serve split</li><li>Plan and renewal date from your CRM</li></ul>
+        <a class="btn" href="#start">Start free<span class="sr"> on Product org</span></a>
+      </li>
+      <li class="plan ent">
+        <h3>Enterprise</h3>
+        <p class="for">Regulated companies and multi-brand groups that need a security review before anything connects.</p>
+        <p class="price">Talk to us</p>
+        <ul><li>Unlimited readers and help desks</li><li>SSO, SCIM and an audit log</li><li>Data stays in your region</li></ul>
+        <a class="btn ghost" href="mailto:sales@relay-digest.example?subject=Relay%20Enterprise">Email sales<span class="sr"> about Enterprise</span></a>
+      </li>
+    </ul>
+    <p class="note">Prices in US dollars. A reader is anyone who gets the digest by email or Slack.</p>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap grid">
+    <h2 id="faq-h">What PMs ask before they connect anything.</h2>
+    <div class="qs">
+      <details open><summary>Does Relay write to our help desk?</summary><p>No. The connection is read-only. Relay never creates, edits, tags or closes a ticket, and you can revoke access from your help desk's own settings.</p></details>
+      <details><summary>Is customer text used to train a model?</summary><p>No. Names, emails and other personal identifiers are removed before analysis, and nothing from your tickets is used to train a shared model.</p></details>
+      <details><summary>How do I know a count is right?</summary><p>Every number opens the tickets it was built from. If two requests should be one, or one should be split, you can say so and the history is recounted.</p></details>
+      <details><summary>What if we have fewer tickets than your examples?</summary><p>The digest works from a few hundred tickets a month. With fewer, it shows smaller counts and says so, rather than inventing a trend.</p></details>
+      <details><summary>How long until the first digest?</summary><p>Relay reads the last eight weeks when you connect, so your first digest arrives the next Monday with a trend already in it.</p></details>
+      <details><summary>Can I cancel?</summary><p>Any time, from the billing page. Yearly plans are refunded pro rata within 30 days.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="close on-dark" id="start" aria-labelledby="start-h">
+  <div class="wrap grid">
+    <h2 id="start-h">Get next Monday's digest.</h2>
+    <p class="lede">Enter your work email. We send a link to connect your help desk. The first digest arrives next Monday at 08:00.</p>
+    <form class="start" id="startform" novalidate>
+      <div class="fld">
+        <label for="email">Work email</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@yourcompany.com" aria-describedby="email-err">
+        <p class="err" id="email-err" role="alert"></p>
+      </div>
+      <button class="btn light" type="submit">Send me the link</button>
+    </form>
+    <div class="ok" id="ok" hidden role="status"><b>Check your inbox.</b><p>The connection link is on its way. It works for 24 hours.</p></div>
+    <p class="fine">14-day trial, no card. Read-only access to your help desk.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div class="about">
+        <a class="brand" href="#top" aria-label="Relay, back to top">
+          <svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" fill="#fff"/><path d="M5 19V7h8.2a4.2 4.2 0 0 1 1.4 8.2L19 19h-3.4l-3.8-3.4H8V19z M8 10v3h5a1.5 1.5 0 0 0 0-3z" fill="#0b0d12" fill-rule="evenodd"/></svg>
+          Relay
+        </a>
+        <p>A weekly digest of what customers are asking for, built from your support tickets.</p>
+      </div>
+      <div class="colm"><h3>Product</h3><a href="#how">How it works</a><a href="#digest">The digest</a><a href="#pricing">Pricing</a></div>
+      <div class="colm"><h3>Help</h3><a href="#faq">FAQ</a><a href="mailto:hello@relay-digest.example">Contact</a><a href="mailto:security@relay-digest.example">Security</a></div>
+    </div>
+    <p class="base">&copy; 2026 Relay. Support tickets stay in your help desk.</p>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  /* nav */
+  var nav=document.getElementById('sitenav'),btn=document.getElementById('menubtn');
+  btn.addEventListener('click',function(){var o=nav.dataset.open!=='true';nav.dataset.open=o;btn.setAttribute('aria-expanded',o);btn.textContent=o?'Close':'Menu'});
+  nav.addEventListener('click',function(e){if(e.target.closest('a')){nav.dataset.open='false';btn.setAttribute('aria-expanded','false');btn.textContent='Menu'}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.dataset.open==='true'){nav.dataset.open='false';btn.setAttribute('aria-expanded','false');btn.textContent='Menu';btn.focus()}});
+
+  /* data */
+  var ASKS=[
+    {id:'csv',name:'Scheduled CSV export',ent:38,self:61,q:[
+      ['Can I get the usage report as a spreadsheet every Monday without clicking export?','#48213 · Business plan'],
+      ['our finance team keeps asking me to download the csv by hand','#48907 · Pro plan'],
+      ['Is there a schedule or API for exports? Doing this weekly is painful.','#49102 · Enterprise']]},
+    {id:'sso',name:'SSO with Okta group sync',ent:74,self:3,q:[
+      ['We need Okta groups to map to roles or security will not renew us.','#48344 · Enterprise, 400 seats'],
+      ['Provisioning 60 people by hand every quarter is not sustainable.','#48781 · Enterprise, 60 seats'],
+      ['SAML works but groups do not sync. Is that planned?','#49230 · Enterprise, 150 seats']]},
+    {id:'undo',name:'Undo for bulk edits',ent:21,self:49,q:[
+      ['I changed the status on 300 rows and cannot get them back. Please add undo.','#48560 · Pro plan'],
+      ['Bulk edit saved me an hour and cost me a day. Need an undo button.','#48922 · Business plan'],
+      ['Is there any version history for bulk changes?','#49188 · Enterprise, 90 seats']]},
+    {id:'slack',name:'Slack notifications per project',ent:18,self:41,q:[
+      ['One channel for everything is too noisy. Can each project post to its own?','#48411 · Business plan'],
+      ['We muted the Slack app because it pings for every project.','#48995 · Pro plan'],
+      ['Route alerts by project to different channels, please.','#49266 · Enterprise, 70 seats']]},
+    {id:'dark',name:'Dark mode in the mobile app',ent:4,self:44,q:[
+      ['Using the app at night is painful. Dark mode please.','#48601 · Free plan'],
+      ['The web app has dark mode but the phone app does not?','#48870 · Pro plan'],
+      ['Battery and eyes both say thanks if you add dark mode.','#49311 · Free plan']]}
+  ];
+  var LABEL={all:'All customers',ent:'Enterprise',self:'Self-serve'};
+  var seg='all',open=null;
+  function val(a,s){return s==='all'?a.ent+a.self:a[s]}
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+
+  /* hero mini list */
+  var mini=document.getElementById('mini');
+  var top=ASKS.slice().sort(function(a,b){return val(b,'all')-val(a,'all')}).slice(0,3),mx=val(top[0],'all');
+  mini.innerHTML=top.map(function(a){var v=val(a,'all');return '<li><span>'+esc(a.name)+'</span><span class="n">'+v+'</span><span class="bar"><i style="width:100%;transform:scaleX('+(v/mx).toFixed(3)+')"></i></span></li>'}).join('');
+
+  /* explorer */
+  var list=document.getElementById('asks'),tally=document.getElementById('tally');
+  var chev='<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>';
+  function render(){
+    var rows=ASKS.slice().sort(function(a,b){return val(b,seg)-val(a,seg)});
+    var max=val(rows[0],seg),sum=rows.reduce(function(t,a){return t+val(a,seg)},0);
+    tally.innerHTML='<b>'+sum+'</b> customers asked for these five, '+LABEL[seg].toLowerCase();
+    list.innerHTML=rows.map(function(a,i){
+      var v=val(a,seg),isOpen=open===a.id;
+      var quotes=a.q.map(function(q){return '<li><q>'+esc(q[0])+'</q><cite>'+esc(q[1])+'</cite></li>'}).join('');
+      return '<li class="ask"><button type="button" aria-expanded="'+isOpen+'" aria-controls="p-'+a.id+'" data-id="'+a.id+'">'
+        +'<span class="rank">'+(i+1)+'</span><span class="name">'+esc(a.name)+'</span>'
+        +'<span class="track" aria-hidden="true"><i style="width:100%;transform:scaleX('+(v/max).toFixed(3)+')"></i></span>'
+        +'<span class="n">'+v+'<span class="sr"> customers</span></span>'+chev+'</button>'
+        +'<div class="panel" id="p-'+a.id+'"'+(isOpen?'':' hidden')+'><p class="k">3 of the '+(a.ent+a.self)+' tickets behind this line</p><ul>'+quotes+'</ul>'
+        +'<p class="split2"><span>Enterprise: '+a.ent+'</span><span>Self-serve: '+a.self+'</span></p></div></li>';
+    }).join('');
+  }
+  list.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-id]');if(!b)return;
+    var id=b.dataset.id;open=(open===id)?null:id;render();
+    var nb=list.querySelector('button[data-id="'+id+'"]');if(nb)nb.focus();
+  });
+  document.querySelectorAll('input[name=seg]').forEach(function(r){r.addEventListener('change',function(){seg=r.value;render()})});
+  render();
+
+  /* pricing toggle */
+  document.querySelectorAll('input[name=bill]').forEach(function(r){r.addEventListener('change',function(){
+    var m=Number(document.querySelector('input[name=bill]:checked').value);
+    document.querySelectorAll('.price[data-base]').forEach(function(p){p.querySelector('.amt').textContent='$'+Math.round(Number(p.dataset.base)*m)});
+  })});
+
+  /* signup */
+  var form=document.getElementById('startform'),em=document.getElementById('email'),err=document.getElementById('email-err'),ok=document.getElementById('ok');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=em.value.trim(),good=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    var free=/@(gmail|yahoo|outlook|hotmail|proton|icloud)\./i.test(v);
+    if(!v){err.textContent='Enter your work email so we can send the link.';em.setAttribute('aria-invalid','true');em.focus();return}
+    if(!good){err.textContent='That does not look like an email address. Check for a missing @ or domain.';em.setAttribute('aria-invalid','true');em.focus();return}
+    if(free){err.textContent='Use your work email so Relay can match your company.';em.setAttribute('aria-invalid','true');em.focus();return}
+    err.textContent='';em.removeAttribute('aria-invalid');
+    form.hidden=true;ok.hidden=false;
+  });
+  em.addEventListener('input',function(){if(em.getAttribute('aria-invalid')){err.textContent='';em.removeAttribute('aria-invalid')}});
+})();
+</script>
+</body>
+</html>

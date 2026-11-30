@@ -1,0 +1,271 @@
+{
+  "audit": {
+    "critical": 0,
+    "warning": 0,
+    "suggestion": 0
+  },
+  "gates": [
+    {
+      "gate": "console clean (both widths)",
+      "pass": true
+    },
+    {
+      "gate": "no horizontal overflow at 375",
+      "pass": true
+    },
+    {
+      "gate": "targets >= 44px at 375",
+      "pass": true
+    },
+    {
+      "gate": "one h1 and a main landmark",
+      "pass": true
+    },
+    {
+      "gate": "reduced-motion rule present",
+      "pass": true
+    },
+    {
+      "gate": "focus style present",
+      "pass": true
+    },
+    {
+      "gate": "no text collisions (1440 and 375)",
+      "pass": true
+    },
+    {
+      "gate": "no one-word-per-line wrapping",
+      "pass": true
+    },
+    {
+      "gate": "tables fit at 375, cells at least 60px",
+      "pass": true
+    },
+    {
+      "gate": "no headline highlight split across lines at 1440",
+      "pass": true
+    }
+  ],
+  "probe": {
+    "375": {
+      "viewport": 375,
+      "docWidth": 360,
+      "docHeight": 8761,
+      "hOverflow": false,
+      "interactive": 22,
+      "smallTargets": 0,
+      "smallSamples": [],
+      "collisions": 0,
+      "collisionSamples": [],
+      "imgsMissingAlt": 0,
+      "inputsUnlabelled": 0,
+      "hasMain": true,
+      "h1Count": 1,
+      "h1Lines": 3,
+      "hasReducedMotion": true,
+      "focusStyle": true,
+      "wrap": [],
+      "narrowCells": [],
+      "tableOverflow": [],
+      "highlightBreaks": [],
+      "bands": [],
+      "overlap": [],
+      "heads": [
+        {
+          "text": "What customers are actually asking for, ",
+          "y": 93
+        },
+        {
+          "text": "From a pile of tickets to one page",
+          "y": 1725
+        },
+        {
+          "text": "1Connect read-only",
+          "y": 1951
+        },
+        {
+          "text": "2It groups by what was asked",
+          "y": 2368
+        },
+        {
+          "text": "3Monday, 7:30, in your inbox",
+          "y": 2724
+        },
+        {
+          "text": "What it does for a PM",
+          "y": 3187
+        },
+        {
+          "text": "Merges the same ask said ten ways",
+          "y": 3346
+        },
+        {
+          "text": "Keeps bugs out of the roadmap list",
+          "y": 3527
+        },
+        {
+          "text": "Shows which asks are rising",
+          "y": 3685
+        },
+        {
+          "text": "Says who is asking",
+          "y": 3844
+        },
+        {
+          "text": "Lets you open the evidence",
+          "y": 4026
+        },
+        {
+          "text": "Used on Mondays",
+          "y": 4272
+        },
+        {
+          "text": "Priced by who reads the digest, not by t",
+          "y": 5141
+        },
+        {
+          "text": "Solo",
+          "y": 5437
+        },
+        {
+          "text": "Squad",
+          "y": 5806
+        },
+        {
+          "text": "Org",
+          "y": 6200
+        },
+        {
+          "text": "Questions PMs ask before they connect an",
+          "y": 6748
+        },
+        {
+          "text": "See your own tickets as a digest.",
+          "y": 7517
+        },
+        {
+          "text": "Product",
+          "y": 8282
+        },
+        {
+          "text": "Help",
+          "y": 8282
+        },
+        {
+          "text": "Trust",
+          "y": 8471
+        }
+      ]
+    },
+    "1440": {
+      "viewport": 1440,
+      "docWidth": 1425,
+      "docHeight": 5477,
+      "hOverflow": false,
+      "interactive": 25,
+      "smallTargets": 0,
+      "smallSamples": [],
+      "collisions": 0,
+      "collisionSamples": [],
+      "imgsMissingAlt": 0,
+      "inputsUnlabelled": 0,
+      "hasMain": true,
+      "h1Count": 1,
+      "h1Lines": 4,
+      "hasReducedMotion": true,
+      "focusStyle": true,
+      "wrap": [],
+      "narrowCells": [],
+      "tableOverflow": [],
+      "highlightBreaks": [],
+      "bands": [],
+      "overlap": [],
+      "heads": [
+        {
+          "text": "What customers are actually asking for, ",
+          "y": 113
+        },
+        {
+          "text": "From a pile of tickets to one page",
+          "y": 1049
+        },
+        {
+          "text": "1Connect read-only",
+          "y": 1079
+        },
+        {
+          "text": "2It groups by what was asked",
+          "y": 1276
+        },
+        {
+          "text": "3Monday, 7:30, in your inbox",
+          "y": 1481
+        },
+        {
+          "text": "What it does for a PM",
+          "y": 1821
+        },
+        {
+          "text": "Merges the same ask said ten ways",
+          "y": 1847
+        },
+        {
+          "text": "Keeps bugs out of the roadmap list",
+          "y": 1950
+        },
+        {
+          "text": "Shows which asks are rising",
+          "y": 2077
+        },
+        {
+          "text": "Says who is asking",
+          "y": 2204
+        },
+        {
+          "text": "Lets you open the evidence",
+          "y": 2331
+        },
+        {
+          "text": "Used on Mondays",
+          "y": 2626
+        },
+        {
+          "text": "Priced by who reads the digest, not by t",
+          "y": 3261
+        },
+        {
+          "text": "Solo",
+          "y": 3574
+        },
+        {
+          "text": "Squad",
+          "y": 3574
+        },
+        {
+          "text": "Org",
+          "y": 3574
+        },
+        {
+          "text": "Questions PMs ask before they connect an",
+          "y": 4198
+        },
+        {
+          "text": "See your own tickets as a digest.",
+          "y": 4843
+        },
+        {
+          "text": "Product",
+          "y": 5209
+        },
+        {
+          "text": "Help",
+          "y": 5209
+        },
+        {
+          "text": "Trust",
+          "y": 5209
+        }
+      ]
+    }
+  }
+}
