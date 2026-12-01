@@ -21,7 +21,7 @@ On Windows the folder is `%USERPROFILE%\.claude\skills\`. Other agents that read
 | Path | Purpose |
 |---|---|
 | `SKILL.md` | The workflow. Loaded first; names the other files to read and when. |
-| `references/` | 24 design worlds in 6 families with exact token blocks, a 40-entry anti-slop catalogue, dense-UI guidance, 15 font pairings, colour, motion and accessibility rules, and a fixes file that maps each failed check to its solution.|
+| `references/` | 26 design worlds in 6 families with exact token blocks, a 60-entry anti-slop catalogue, dense-UI guidance, 15 font pairings, colour, motion and accessibility rules, and a fixes file that maps each failed check to its solution.|
 | `patterns/` | Twelve canonical HTML, CSS and vanilla JavaScript patterns for the situations agents most often rebuild badly (a dense table, a lead figure, evidence in a hero, pricing, form errors, an empty state, responsive navigation, a product gallery, an FAQ, a code block, a toast, a docs outline), each with when-to-use and accessibility notes, plus an index. |
 | `templates/` | Fill-in formats for the brief, house-style check and direction card, verification log, critique report and handoff. |
 

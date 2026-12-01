@@ -94,6 +94,21 @@ Blind reviewers kept choosing the plainer, more finished page. These are the fin
 | E11 | Over-written copy | Padding to fill sections | manual | Cut a third of the words; keep the sentence only this product can say |
 | E12 | Blending two or three references into one safe middle | The blend is the house style | manual | Choose one direction and keep its signature traits |
 
+## F. Gallery-pass defaults (added after the Phase 10 screenshot research)
+
+Seen by looking at what Land-book, Siteinspire, Awwwards, Dribbble and recent.design show in a normal week, and at designer breakdowns on YouTube. The better pages decide one thing loudly; the generated ones decide nothing.
+
+| # | Name | Why it reads as AI | Signal | Instead |
+|---|---|---|---|---|
+| F1 | Logo row of bare logos | A decoration, not proof | manual | Label each logo with what kind of customer or system it is, or drop the row |
+| F2 | "How it works" as three numbered icon cards | Steps with nothing to look at | manual | Four short verbs (ask, watch, check, hand off), each beside a cropped piece of the real interface |
+| F3 | Headline that could sit on any product ("The future of work, reimagined") | Says nothing a buyer can check | manual | Name the category in the first line, then the promise in plain words, then one proof line |
+| F4 | Photo hero with small centred text and no scrim | Text on an image nobody tested | render: contrast of the headline over the image at 1440 and 375 | A scrim or a solid panel behind the text, or move the text off the photo |
+| F5 | A timid hero: mid-size type in a big empty space, no scale contrast | Neither quiet nor loud | manual | Quiet: small type, small everything, plenty of air. Loud: one element at least 8 times the size of the labels. Choose |
+| F6 | Plain page with no hierarchy and no proof | "Boring" used as an excuse | manual | A plain page earns its place when each element removes a reason not to act: price, proof, next step, contact. Cut what does not |
+| F7 | Grain, noise or glow laid over every surface | Texture as a filter | manual | Texture on one surface that has a physical reason (paper, felt, screen) |
+| F8 | Several object or icon styles on one shelf, grid or row | Pieced together | manual | Draw every object in one system: same stroke, same light, same crop |
+
 ## Alternatives menu, per axis (use to choose, not to copy)
 
 **Ground:** warm paper; cool neutral light; mid-tone flat colour as the whole page; deep dark with one lit surface; photographic or illustrated field; high-contrast black on white with no tint; a tint borrowed from the product's material (kraft, blueprint, terminal, signage).

@@ -1,4 +1,4 @@
-// Checks the world token blocks in skill/ui-lab/references: each of the 24 worlds has a full :root block, a family, and
+// Checks the world token blocks in skill/ui-lab/references: each of the 26 worlds has a full :root block, a family, and
 // passing contrast for ink/surface, ink-muted/surface and accent-ink/accent; and world-index.md lists every world once.
 // Run: node tools/tests/worlds.test.mjs
 import assert from 'node:assert/strict'
@@ -30,7 +30,7 @@ for (const f of readdirSync(join(REF, 'worlds')).filter((n) => n.endsWith('.md')
   worlds.push({ num: Number(head[1]), name: head[2].trim(), text, file: f })
 }
 
-t('24 worlds numbered 1 to 24, once each', () => assert.deepEqual(worlds.map((w) => w.num).sort((a, b) => a - b), Array.from({ length: 24 }, (_, i) => i + 1)))
+t('26 worlds numbered 1 to 26, once each', () => assert.deepEqual(worlds.map((w) => w.num).sort((a, b) => a - b), Array.from({ length: 26 }, (_, i) => i + 1)))
 
 const index = readFileSync(join(REF, 'world-index.md'), 'utf8')
 for (const w of worlds) {
