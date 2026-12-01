@@ -2,7 +2,7 @@
 
 **Family:** Loud and Graphic. **Metaphor:** a street poster where the name or the claim is the picture.
 **Use when:** studios, agencies, labels, events, shops with a strong name, any page whose first job is to be remembered. Seen across the 2026 gallery sweep: one huge condensed word on a plain field, or one wide-tracked wordmark over a full-bleed photograph.
-**Never when:** the buyer needs to compare, read or operate before they trust; the name is long or generic.
+**Never when:** the buyer needs to compare, read or operate before they trust; the name is long or generic; the brief asks for quiet, dry, calm or precise (a shouting poster contradicts it).
 **Grounds:** light neutral, saturated colour field, dark.
 **Fonts:** Anton or Barlow Condensed for the word; Inter Tight or Hanken Grotesk for small labels. Google Fonts.
 

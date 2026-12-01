@@ -86,3 +86,5 @@ Pick the single thing a visitor will remember. Keep everything else quiet and fi
 - **Show the specialism in the work, not in the claim.** A portfolio gives each project its own figure and a problem, action, outcome block; one headline number must match the project it came from.
 - **A hero visual that is the product beats one that decorates.** On a redesign, replace abstract art with the product's real output.
 - **At 375, check the header.** The primary action or a menu control must be visible in the header, and nothing may overlap the hero buttons.
+- **Scroll-spy starts on the first section.** On load, before any scrolling, the on-this-page outline must highlight the first section, not the last.
+- **Tone beats the world's loudness.** If the brief says quiet, dry, calm or precise, drop any world whose signature is a shout (25 Poster Wordmark, 4 Neo-Brutalist Print) even if it fits on subject.
