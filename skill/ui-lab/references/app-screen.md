@@ -10,7 +10,7 @@ Blind reviewers compared pages of this kind against plain Sonnet five times in n
 4. **No decoration on data marks.** A week strip is seven same-size circles with a day letter and a state (done, today, missed, future). No stray rings, arcs or dots that mean nothing. Today is marked once.
 5. **State is the interaction.** Tapping a row toggles it, updates the count and the progress in the same frame, and changes more than colour (a check shape, a strike, a weight change). 150 ms or faster. Undo is possible by tapping again.
 6. **Readable at arm's length.** Body 16 px or more, secondary text 14 px or more at 4.5:1, never light grey mono on a tinted card. Targets 48 px tall with 8 px between.
-7. **Desktop is a frame, not a layout.** Centre the 390 px screen in a plain device outline on a quiet ground; nothing else on the page except a one-line caption if the brief wants it.
+7. **It must look like a native app, with the brand idea on top.** Reviewers chose the page with device chrome every time: inside the 390 px frame draw a status bar, a home indicator and the real tab bar (4 icons with labels). Each row has a small icon tile, a title and a check target on the right; the streak and the progress ring sit in one hero card. Put the brand idea (the tally mark) on the logo and the streak glyph without replacing the native structure. On desktop centre the frame on a quiet ground; at 375 drop the frame and keep the chrome that a phone does not already show.
 8. **Real data hangs together.** A 12-day streak means twelve done days behind it; 3 of 5 done reads 60 percent everywhere.
 
 ## Before you hand off
@@ -20,3 +20,4 @@ Blind reviewers compared pages of this kind against plain Sonnet five times in n
 - [ ] Tap every control; counts, progress and streak move together.
 - [ ] Nothing decorative on the week strip.
 - [ ] Secondary text passes 4.5:1 and is 14 px or more.
+9. **Rows line up.** Checked and unchecked rows share the same left edge, radius and shadow; no stray marks next to a glyph (draw each tally mark in full or not at all).
