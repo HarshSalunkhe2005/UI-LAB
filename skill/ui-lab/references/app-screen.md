@@ -1,0 +1,22 @@
+# App screen: one phone screen that feels like an app (read for any mobile-app or habit, tracker, timer, wallet, chat screen)
+
+Blind reviewers compared pages of this kind against plain Sonnet five times in nine and kept choosing the plain page when the skill page had a layout slip or an unfitting idea. The plain page was finished, readable and familiar. So: familiar structure, finished to a high standard, with one idea that belongs to this product.
+
+## Rules
+
+1. **The first frame is the job.** The thing the person opens the app for (today's habits, the balance, the timer) fills the screen at 390 px with no scrolling. Greeting, streak or summary is one line or one number, not a hero.
+2. **One idea, taken from the product's own name or object.** A tally mark for Tally, a coin for a wallet, a dial for a timer. Draw it once as the brand mark and once large as the data. Do not borrow a metaphor world with its own mood (departures board, tarot, receipt, CRT) for a calm daily screen: the mood fights the job.
+3. **Pinned bar reserve.** A tab bar or action bar that floats or is fixed needs bottom padding on the scrolling area equal to the bar height plus `env(safe-area-inset-bottom)`. Scroll to the last row and confirm it clears the bar; the Pro build's verify script now fails this (gate "pinned bar clears the last content").
+4. **No decoration on data marks.** A week strip is seven same-size circles with a day letter and a state (done, today, missed, future). No stray rings, arcs or dots that mean nothing. Today is marked once.
+5. **State is the interaction.** Tapping a row toggles it, updates the count and the progress in the same frame, and changes more than colour (a check shape, a strike, a weight change). 150 ms or faster. Undo is possible by tapping again.
+6. **Readable at arm's length.** Body 16 px or more, secondary text 14 px or more at 4.5:1, never light grey mono on a tinted card. Targets 48 px tall with 8 px between.
+7. **Desktop is a frame, not a layout.** Centre the 390 px screen in a plain device outline on a quiet ground; nothing else on the page except a one-line caption if the brief wants it.
+8. **Real data hangs together.** A 12-day streak means twelve done days behind it; 3 of 5 done reads 60 percent everywhere.
+
+## Before you hand off
+
+- [ ] First frame shows the habits (or the job) with no scrolling at 390 by 844.
+- [ ] Scroll to the end: last row clear of the bar.
+- [ ] Tap every control; counts, progress and streak move together.
+- [ ] Nothing decorative on the week strip.
+- [ ] Secondary text passes 4.5:1 and is 14 px or more.

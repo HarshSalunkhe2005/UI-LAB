@@ -132,8 +132,11 @@ Output is `templates/critique-report.md`, filled. Rules:
 | After the direction is chosen, before the first slice, and again at Gate 5 | `references/craft-floor.md` |
 | Anything moves, scrolls, loads or transitions | `references/motion.md` |
 | Forms, focus, contrast, keyboard, screen readers | `references/accessibility.md` |
+| Charts, dashboards, stats, or a web UX slip check | `references/data-and-ux.md` |
+| Hardening against bad data, final polish, scored review, microcopy or empty states, an engineering handoff | `references/harden-polish.md` |
 | Something fails verification or renders wrong | `references/fixes.md` |
 | A marketing page for a software product, AI tool or app | `references/saas-landing.md` |
+| A phone or app screen (habits, tracker, timer, wallet, chat), mobile-first | `references/app-screen.md` |
 | One of the situations in the Gate 4 table | that pattern file |
 | The brief is thin | `references/briefs.md` | {{pro-line}}
 | Structure for a known site type (SaaS, shop, docs, portfolio, dashboard) | `references/site-types.md` | {{pro-line}}

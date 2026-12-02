@@ -48,9 +48,21 @@ When onboarding matters, a short timeline sets it (what happens today, this week
 - When two directions are equally good for the brief, choose the one you can finish to a high standard at 375 and at 1440. Distinctive and rough loses to familiar and finished.
 - Check that a headline highlight, if any, does not collide with the line above or below it, and that footer links do not wrap one word per line.
 
+## Length, commitment and finish (added after the Phase 8 to 11 losses)
+
+Plain pages beat skill pages when the skill page was long, heavy, or had one visible slip. Keep it short and committed.
+
+- **Budget: at most six sections and about 5,500 px at 1440 (8,000 px at 375).** Hero with the product at work, how it works as four verbs, one feature section with real interface crops, proof, pricing, FAQ, footer. If a section does not answer a buyer's question, cut it. The Pro verify script lists pages over 6,500 px as a review item.
+- **One committed idea, finished.** Pick one structural conceit from the product itself (the digest as a Monday front page, the ticket stream merging into one ask) and let it carry the hero and one more section. Everything else stays plain.
+- **Type: one pair, resolved.** One display face with a text face; load them, then read one body paragraph at native size and check punctuation sits against the words. Do not ship a face whose commas and full stops float.
+- **Numbers do not wrap into labels; ranked lists have no ties** (give each row its own value or merge the rows).
+- **No vanity stat trio and no invented logo wall.** Proof is one named quote with a result, or one product-derived figure.
+- **Mid-weight CTA, not a template button:** the primary action matches the world's accent and sits once in the hero and once at the end.
+
 ## Checklist before the handoff
 
 - [ ] The first screen names the product's job and shows it working.
+- [ ] Page is within the length budget; no section without a buyer question behind it.
 - [ ] One dominant action; a second is quieter.
 - [ ] The biggest objection is answered above the fold or just below.
 - [ ] Every proof item is specific, or marked as a placeholder, or absent.

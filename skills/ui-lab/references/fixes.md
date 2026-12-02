@@ -34,6 +34,9 @@ At 375 px a table is wider than the screen outside a scroll wrapper, or a cell h
 ### highlight
 A highlighted or marked phrase in a heading (a background behind inline text) breaks across lines at 1440, so the highlight splits mid-phrase. Highlight a shorter phrase that fits on one line, put the phrase on its own line (`display: block` or a line break before it), or make the headline narrower or smaller so the phrase does not wrap. A highlight that wraps looks like a layout accident.
 
+### pinned-bar
+A fixed or sticky bar at the bottom (a tab bar, a buy bar, a cookie strip) covers the last item when the page is scrolled to the end. Give the page bottom padding equal to the bar's height plus the device safe area (`padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom))`), scroll to the end and look again. Do not float the bar over content with no reserve.
+
 ### audit-critical
 The static audit found a critical issue (for example missing alt text, an unlabelled form control, or a declared text colour pair that fails contrast). The log lists each with its line. Fix it in the source.
 

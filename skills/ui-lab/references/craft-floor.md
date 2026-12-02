@@ -88,3 +88,4 @@ Pick the single thing a visitor will remember. Keep everything else quiet and fi
 - **At 375, check the header.** The primary action or a menu control must be visible in the header, and nothing may overlap the hero buttons.
 - **Scroll-spy starts on the first section.** On load, before any scrolling, the on-this-page outline must highlight the first section, not the last.
 - **Tone beats the world's loudness.** If the brief says quiet, dry, calm or precise, drop any world whose signature is a shout (25 Poster Wordmark, 4 Neo-Brutalist Print) even if it fits on subject.
+- **Deliver the whole page.** No "rest of the section" comment, no ellipsis standing in for code, no skeleton plus a description of what should go there, no repeated block shown once and described for the rest. If the file is long, write all of it; if it cannot fit, say so and split cleanly.
