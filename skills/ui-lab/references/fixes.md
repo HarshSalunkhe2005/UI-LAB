@@ -34,6 +34,12 @@ At 375 px a table is wider than the screen outside a scroll wrapper, or a cell h
 ### highlight
 A highlighted or marked phrase in a heading (a background behind inline text) breaks across lines at 1440, so the highlight splits mid-phrase. Highlight a shorter phrase that fits on one line, put the phrase on its own line (`display: block` or a line break before it), or make the headline narrower or smaller so the phrase does not wrap. A highlight that wraps looks like a layout accident.
 
+### highlight-clip
+A highlighted phrase in a heading has a box that covers the bottom of the line above it, so descenders are cut off. Raise the heading line-height to 1.1 or more, shrink the highlight's vertical padding, or use `box-decoration-break: clone` with a thin underline-style background instead of a full block.
+
+### punctuation
+A comma, full stop, colon or semicolon sits several pixels away from the word before it. Usual causes: letter-spacing on the text, a webfont that did not load and fell back with odd metrics, `word-spacing`, or a font with wide side bearings on punctuation. Remove the spacing, check the font loads, or change the face. Read one body paragraph at native size afterwards.
+
 ### pinned-bar
 A fixed or sticky bar at the bottom (a tab bar, a buy bar, a cookie strip) covers the last item when the page is scrolled to the end. Give the page bottom padding equal to the bar's height plus the device safe area (`padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom))`), scroll to the end and look again. Do not float the bar over content with no reserve.
 
