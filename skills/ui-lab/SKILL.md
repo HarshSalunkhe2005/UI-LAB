@@ -73,7 +73,15 @@ Code that was never rendered is a guess. Do not write "works" or "responsive" in
 
 **Path A: you can render.** Use a browser tool, or headless Chrome or Edge with a screenshot flag, at 1440x900 and 375x812. Headless browsers refuse windows narrower than about 500 px, so for the 375 view load the page in a 375 px wide iframe or use the browser's device emulation. Open the screenshots and look at every screen-sized slice, then record the result in `design/verify.md` from `templates/verify-log.md`.
 
-**Path B: you cannot render.**Write NOT RENDERED in the handoff with the list of checks you could not do; a clean audit is not a pass of the checklist below.
+**Path B: you cannot render** (no browser tool, no headless Chrome or Edge, a sandbox, a chat-only agent). This is a normal path, not a failure: finish the gate from the source and carry on to the handoff. Do not stop, and do not ask the user to install a browser unless they want screenshots.Check from the source and fix what fails:
+- Viewport: `<meta name="viewport" content="width=device-width, initial-scale=1">` is present.
+- Contrast: compute the ratio for each text/background token pair you used (body, muted, link, button label, text on any coloured band). Body text 4.5:1 or more, large text and UI borders 3:1 or more. Write the numbers down.
+- Touch targets: buttons, links in nav and form controls have at least 44 px height (padding plus line height) on small screens.
+- Text size: body at least 16 px; nothing that carries meaning under 12 px.
+- 375 px overflow: no fixed width, min-width or grid track wider than about 340 px outside a media query; images and media have `max-width: 100%`; tables and code blocks scroll inside their own box; long words or URLs can break.
+- Motion: every animation or smooth scroll sits behind `@media (prefers-reduced-motion: no-preference)` or is switched off in a `reduce` block.
+- Keyboard and semantics: one h1, headings in order, every control is a real button, link or input with a label, `:focus-visible` is styled, nothing interactive is a bare div.
+Record each check with PASS, FIXED or NOT CHECKED in `design/verify.md`, headed "Verified from source, not rendered". In the handoff write NOT RENDERED, list what only a render can catch (collisions, overlaps, images, how the first screen actually looks), and give the user the one command or tool that would render it. A clean source check is not a pass of the rendered checklist below, but it does complete this gate.
 
 Defects that only show at native scale, such as a highlight crowding the line above or a badge covering a number, are found only by looking at each slice. An empty manual row means that step was skipped, and the handoff must say so.
 
