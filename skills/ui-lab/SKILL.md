@@ -25,6 +25,8 @@ Fill `templates/brief.md` into `design/brief.md`. Every line needs something rea
 
 ## Gate 2. House-style check (mandatory, before any code)
 
+Skip to Gate 4 only when the user has already fixed the direction (named a style, reference or brand kit, or approved a direction card earlier). Record it as one line in the brief and still apply anti-slop and the craft floor.
+
 Your first idea is the average of what you have seen. Name it, then leave it unless the brief earns it.
 
 1. **Write the default.** In `design/direction.md`, one line per axis for the page you would produce if you did not think: **ground**, **type voice**, **layout grammar**, **accent strategy**, **motion**.
@@ -112,6 +114,7 @@ Preserve first. Skin, do not rewire.
 1. **Inventory before touching anything.** Render every distinct screen at 1440 and 375 and keep the screenshots. List what must survive: routes, copy that is functionally or legally fixed, data shapes, component APIs, handlers, tests, the order of sections if the user kept it. Write it in `design/preserve.md`.
 2. **Critique the current state** with `templates/critique-report.md` (Gate C). This is your before.
 3. Run Gate 2 against what exists: what is the current default, and which axes will you change, with candidates from two world families? A redesign that changes only colours is a recolour; say so or change more.
+   **Direction already set?** If the user named the target look (a style, a reference site, a brand kit, "make it match X") or Gates 2-3 were done in an earlier session, do not re-run the candidate search or the direction card. Write one line in `design/preserve.md`: "Direction given by user: ...", check it against `references/anti-slop.md` and the craft floor, and go to step 4. Gates R1, R2 and 5 still apply.
 4. Change tokens, type, layout and markup. Do not change behaviour, data or routes unless the user agrees. When you must (a broken pattern), list the change in the handoff.
 5. Rebuild at the same entry point so the user can compare. Do not edit the original in place unless asked; keep it or work in a copy.
 6. Gate 5 on the result, and compare before and after at both widths. The handoff lists what was preserved, what changed and what is better, by measurement.
