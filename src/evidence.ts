@@ -75,3 +75,32 @@ export const EVIDENCE: EvidencePair[] = [
 
 export const EVIDENCE_SUMMARY =
   'Wins on specific, dense or structured briefs. No better than plain Sonnet on generic SaaS landing pages or mobile app screens.'
+
+/* UI Lab 2.0 next to 1.3.4 (23 Dec 2026): both arms are Sonnet with the skill, Pro build. Source: evals/results/v2-blind.md. */
+export interface VersionPair {
+  slug: string
+  brief: string
+  note: string
+  why: string
+}
+
+export const EVIDENCE_V2: VersionPair[] = [
+  {
+    slug: '01-saas-landing',
+    brief: 'Landing page for a support-ticket digest tool',
+    note: 'One run, judge confidence 4 of 5',
+    why: 'A stronger point of view and a ticket motif that runs through the page. The judge also found its buttons loud.',
+  },
+  {
+    slug: '04-restaurant-site',
+    brief: 'Site for a 28-seat wood-fire restaurant',
+    note: 'One run, judge confidence 4 of 5',
+    why: 'The big wordmark and the hearth drawing give it appetite; the 1.3.4 page felt cold and empty.',
+  },
+  {
+    slug: '07-mobile-app-screen',
+    brief: 'Habit-tracker app screen',
+    note: 'Third attempt; two judges, confidence 4 and 3 of 5',
+    why: 'Tally marks carry the whole screen, and the backdrop is designed. 2.0 lost its first two attempts here, once for unreadable titles, and was changed after each one.',
+  },
+]

@@ -39,6 +39,7 @@ Tested blind: plain Sonnet against Sonnet with the skill on the same briefs, jud
 - **It is not clearly better than plain Sonnet on generic marketing landing pages or mobile app screens.** Over two earlier re-runs the SaaS landing page got 2 non-losses in 6 and the app screen 3 in 6; the reviewers preferred the plainer, more finished page. After the 2026 research upgrades (Phase 8) the SaaS page got 1 win, 1 tie and 1 loss in three builds, the first time it met the bar, but that is three samples with close votes and one visible font defect. The app screen has not been re-run.
 - **Variance is high.** The same prompt gives a win, a tie and a loss in different runs, and most votes are close.
 - **Three pages from one brief still look alike.** Reviewers rate three runs of the same landing page brief as one direction in three costumes, mostly because the brief itself suggests the layout.
+- **2.0 beats 1.3.4.** In a blind test on three briefs (SaaS landing page, restaurant site, app screen), 2.0 won all three in the final round. The app screen lost twice first and was fixed after each loss. This compares two versions of the skill, using the Pro build and Sonnet judges; 2.0 has not been tested against plain Sonnet yet, and the results above are from earlier versions.
 
 The full results, with the judges' own words, are in [`evals/results/`](evals/results).
 
