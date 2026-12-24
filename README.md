@@ -19,7 +19,7 @@ With the Claude Code plugin marketplace:
 
 Or by hand: copy the folder [`skills/ui-lab`](skills/ui-lab) into `~/.claude/skills/` (on Windows `%USERPROFILE%\.claude\skills\`), so that `~/.claude/skills/ui-lab/SKILL.md` exists. This is the free **Lite** build. Nothing else is installed, and nothing is fetched at run time.
 
-**Pro** is a paid build on Agensi. It adds the one-command verification (`scripts/verify.mjs`, which runs your own local Chrome or Edge on your own page), the 36-rule static audit, worked examples, brief and site-type references and two more patterns. The Lite skill is complete on its own: same procedure, same 24 worlds.
+**Pro** is a paid build on Agensi. It adds the one-command verification (`scripts/verify.mjs`, which runs your own local Chrome or Edge on your own page), the 52-rule static audit, worked examples, brief and site-type references and two more patterns. The Lite skill is complete on its own: same procedure, same 26 worlds.
 
 ## The three modes
 
@@ -29,7 +29,7 @@ Or by hand: copy the folder [`skills/ui-lab`](skills/ui-lab) into `~/.claude/ski
 | **Redesign** | An existing UI | Preserve-first: the content, order and wiring stay, the skin changes; before and after are compared at both widths |
 | **Critique** | Any UI, yours or someone else's | A scored report with concrete fixes, seeded by a static audit of the source |
 
-The skill's source is in [`skill/ui-lab`](skill/ui-lab); `npm run skill` builds the Lite package into `skills/ui-lab` (what the plugin installs) and writes `release/ui-lab-lite.zip`. Lite has the procedure, 24 design worlds in 6 families, a catalogue of the defaults to avoid, 10 patterns for the situations agents rebuild badly, and the fixes catalogue. Pro adds a 36-rule static audit, 2 more patterns, and `scripts/verify.mjs`: one command that renders at 1440 and a true 375, measures ten mechanical gates, saves contact sheets of every screen of the page and writes the verification log.
+The skill's source is in [`skill/ui-lab`](skill/ui-lab); `npm run skill` builds the Lite package into `skills/ui-lab` (what the plugin installs) and writes `release/ui-lab-lite.zip`. Lite has the procedure, 26 design worlds in 6 families, a catalogue of the defaults to avoid, 10 patterns for the situations agents rebuild badly, and the fixes catalogue. Pro adds a 52-rule static audit, 2 more patterns, and `scripts/verify.mjs`: one command that renders at 1440 and a true 375, measures its mechanical gates, saves contact sheets of every screen of the page and writes the verification log.
 
 ## What the evidence says
 

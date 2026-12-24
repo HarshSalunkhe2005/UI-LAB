@@ -2,6 +2,16 @@
 
 Motion should explain a change, direct attention, or give weight to an object. If it does none of those, remove it. Decide the motion language per direction (durations, easing, what moves and why) and write it into the direction file.
 
+## The motion floor (every Build, checked by verify)
+
+A page with no motion reads as a template. Every Build ships these three, in the direction's own motion language:
+
+1. **One authored entrance.** The first screen arrives as one choreographed sequence (headline, then the signature element, then the action; stagger 40 to 80 ms; once). Not a fade-up on every block.
+2. **One scroll-tied sequence.** Something the scroll position explains: a line that draws as a process is read, a figure that counts up as it enters, a product that turns. CSS `animation-timeline: view()` where supported, else one IntersectionObserver. Dashboards and app screens may skip this (`verify.mjs --app`).
+3. **A response on every control.** Every button and link has a hover and a press state (one property, 100 to 150 ms; press can be `transform: translateY(1px)` or a darker fill). Focus stays separate and visible.
+
+All three sit behind `prefers-reduced-motion: no-preference` or collapse to an instant change under `reduce`. verify.mjs fails the page if any is missing.
+
 ## What motion is for
 
 | Job | Example | Typical duration |

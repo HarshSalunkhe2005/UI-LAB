@@ -43,6 +43,24 @@ A comma, full stop, colon or semicolon sits several pixels away from the word be
 ### pinned-bar
 A fixed or sticky bar at the bottom (a tab bar, a buy bar, a cookie strip) covers the last item when the page is scrolled to the end. Give the page bottom padding equal to the bar's height plus the device safe area (`padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom))`), scroll to the end and look again. Do not float the bar over content with no reserve.
 
+### motion-entrance
+No running animation and no `@keyframes` at load. Add one entrance sequence for the first screen (see `references/motion.md`, motion floor 1) inside `@media (prefers-reduced-motion: no-preference)`.
+
+### motion-scroll
+Nothing in the source reacts to scroll. Add one scroll-tied sequence (`animation-timeline: view()` or one IntersectionObserver that adds a class). For a dashboard or an app screen, rerun with `--app`.
+
+### motion-states
+Listed controls have no `:hover` or `:active` rule. Add one rule per control type (for example `.btn:hover`, `.btn:active`, `nav a:hover`), one property, 100 to 150 ms.
+
+### contrast-rendered
+Text below 4.5:1 on its real background (3:1 if large); often a colour leaking between states. Images skipped.
+
+### app-clicks
+A toggle did nothing, none were found (use aria-pressed or a checkbox role), or a toggled row fell below 4.5:1.
+
+### research
+Fill templates/research.md (Gate 1b).
+
 ### audit-critical
 The static audit found a critical issue (for example missing alt text, an unlabelled form control, or a declared text colour pair that fails contrast). The log lists each with its line. Fix it in the source.
 

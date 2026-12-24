@@ -23,6 +23,15 @@ Dashboards, admin tools, tables, editors, anything dense: also read `references/
 
 Fill `templates/brief.md` into `design/brief.md`. Every line needs something real: audience and where they are, the job of the page, three mood words, the one memorable moment, real content, constraints, and what it must not feel like. If a line cannot be filled from the request, ask the user one sharp question; if nobody is there to ask, write your assumption into the brief and say so in the handoff. Do not invent a product. Real copy and real-looking data from the start: no lorem ipsum, no "Feature One", no round-number metrics that look made up.
 
+## Gate 1b. Research (Build and Redesign, before the direction)
+
+Fill `templates/research.md` into `design/research.md`:
+1. **Category now.** If you have a web search or page-reading tool, look at three leaders or strong peers in this exact category (search "best <category> websites" or name competitors from the brief) and note one move worth learning and one convention to avoid from each. Learn techniques; never copy code, copy or assets.
+2. **The subject's own world.** List 6 to 10 materials, objects, places and light that physically exist in this business. The palette and the page's graphic motif (a drawn line, a shape, a texture that recurs) come from this list.
+3. **Type.** If you can fetch it, browse the live Google Fonts catalogue and pick two or three candidates that fit the voice and are not on the anti-slop list.
+
+No web access: write NOT RESEARCHED at the top, fill 2 and 3 from the brief, and say so in the handoff. Gate 2's candidates must be checked against this file: a world whose palette cannot be rebuilt from the subject's own materials is the weaker candidate.
+
 ## Gate 2. House-style check (mandatory, before any code)
 
 Skip to Gate 4 only when the user has already fixed the direction (named a style, reference or brand kit, or approved a direction card earlier). Record it as one line in the brief and still apply anti-slop and the craft floor.
@@ -34,7 +43,8 @@ Your first idea is the average of what you have seen. Name it, then leave it unl
 3. **Roll, then draw two candidates from different world families.** Read `references/world-index.md` (26 worlds in 6 families, with what each fits and never fits); it is enough to choose, so do not open any world file yet. **Roll for variety:** draw a random number (for example `echo $RANDOM`, or the nanoseconds from `date +%N`; not the whole-second clock, which repeats when two runs start together), take it modulo 6, and write the number in `design/direction.md`. Families are numbered 0 to 5 in the order the index lists them. Candidate A is the best-fitting world in the first family at or after that number (wrapping round) that has a world whose "fits" column matches this brief; candidate B is the best-fitting world in the next family after that which also fits. Skip a family only when none of its worlds fit, and say so. Do not override the roll because another world feels more familiar: your taste is the thing being diversified. **A cream or off-white ground with a serif display voice (most of family 0, and any world adapted that way) needs a line of evidence from the brief, exactly as keeping a house-style default does.** It is the most common landing zone for a page that is trying to look considered, and blind reviewers keep calling it the typical one; choose it only when the brief is about reading, print, craft or heritage. Pick one candidate and say why in a line. **Then roll the ground.** Draw another random number, take it modulo 4 and write it in `design/direction.md`. Treatments, in order: 0 light neutral (white or a cool grey-white, not warm cream), 1 dark (near-black or a deep colour), 2 saturated colour field (the page ground itself is a strong colour), 3 tinted mid-tone (a mid-lightness hue such as sage, clay, slate or mustard, not off-white). Start at that number and take the first treatment the chosen world lists on its **Grounds** line, wrapping round. Rebuild the world's surface, raised surface and ink tokens for that ground; keep its type, rules and signature. This is what keeps three pages from the same world family from all landing on off-white and near-black. Adapt the tokens to this brand; never ship a world's hex values unchanged.
 4. **Or defend the default.** For each axis you keep from your default, write one line of evidence from the brief. "It looks good" is not evidence. The winner must differ from your default on at least three of the five axes unless every kept axis is earned.
 5. **Different is not enough: it must be stronger.** Name the single boldest visual element on the first screen and the places where the page changes rhythm (ground, density or scale, at least twice). Austere and uniform loses to committed and varied.
-6. **Swap test.** Replace the brand name and content with a competitor's. If nothing about the design has to change, it is generic: redo steps 3 to 5.
+6. **Research check.** The chosen world's palette and motif must be rebuildable from the materials in `design/research.md`. If not, adapt it until it is, or take the other candidate.
+7. **Swap test.** Replace the brand name and content with a competitor's. If nothing about the design has to change, it is generic: redo steps 3 to 6.
 
 Gate output: the table of default, matches, candidates (world and family), chosen and reason, per axis.
 
@@ -59,7 +69,9 @@ Put the tokens in `:root` first. Build the signature moment end to end with real
 | A code block with a copy button | `code-block-copy.html` |
 | A docs outline that follows the scroll | `toc-scrollspy.html` |
 
-Nothing else is packaged. For anything not in the table, build it from the world's tokens. Small screens are designed, not squashed: decide at 375 what moves, what collapses and what disappears.
+Nothing else is packaged. For anything not in the table, build it from the world's tokens.
+
+**Motion floor (required).** Every Build ships one authored entrance, one scroll-tied sequence (dashboards and app screens may skip it) and a hover and press state on every control, all respecting reduced motion. Build it with the slice, not at the end. Details: `references/motion.md`, "The motion floor". Small screens are designed, not squashed: decide at 375 what moves, what collapses and what disappears.
 
 Dense UI rules (details in `references/dense-ui.md`):
 - Lead with what needs action, not with a summary of everything.
@@ -111,13 +123,17 @@ Fill `templates/handoff.md` into `design/handoff.md`: what was built and how to 
 
 Preserve first. Skin, do not rewire.
 
+**Pick the depth first** (Polish, Refresh or Rebrand) and write it at the top of `design/preserve.md`; read `references/redesign.md`.
+
+0. **Research.** Do Gate 1b for the product's category before choosing the new direction.
 1. **Inventory before touching anything.** Render every distinct screen at 1440 and 375 and keep the screenshots. List what must survive: routes, copy that is functionally or legally fixed, data shapes, component APIs, handlers, tests, the order of sections if the user kept it. Write it in `design/preserve.md`.
 2. **Critique the current state** with `templates/critique-report.md` (Gate C). This is your before.
-3. Run Gate 2 against what exists: what is the current default, and which axes will you change, with candidates from two world families? A redesign that changes only colours is a recolour; say so or change more.
+3. Refresh and Rebrand: three first-screen concepts first (`references/redesign.md`).
+   Run Gate 2 against what exists: what is the current default, and which axes will you change, with candidates from two world families? A redesign that changes only colours is a recolour; say so or change more.
    **Direction already set?** If the user named the target look (a style, a reference site, a brand kit, "make it match X") or Gates 2-3 were done in an earlier session, do not re-run the candidate search or the direction card. Write one line in `design/preserve.md`: "Direction given by user: ...", check it against `references/anti-slop.md` and the craft floor, and go to step 4. Gates R1, R2 and 5 still apply.
 4. Change tokens, type, layout and markup. Do not change behaviour, data or routes unless the user agrees. When you must (a broken pattern), list the change in the handoff.
 5. Rebuild at the same entry point so the user can compare. Do not edit the original in place unless asked; keep it or work in a copy.
-6. Gate 5 on the result, and compare before and after at both widths. The handoff lists what was preserved, what changed and what is better, by measurement.
+6. Gate 5 on the result, and compare before and after at both widths. The handoff lists what was preserved, what changed and what is better, by measurement: audit findings before and after, gates passed, and a side-by-side screenshot of the first screen.
 
 ## Gate C. Critique
 
@@ -133,6 +149,9 @@ Output is `templates/critique-report.md`, filled. Rules:
 
 | Trigger | Read |
 |---|---|
+| Photos, illustrations, hero art | `references/imagery.md` |
+| Gate R (any redesign) | `references/redesign.md` |
+| Gate 1b (always) | `templates/research.md` |
 | Gate 2 (always) | `references/anti-slop.md`, then `references/world-index.md` |
 | Opening a chosen world (Gate 3) | its single file under `references/worlds/`, named in the index |
 | Dashboard, admin tool, table, editor, any dense screen | `references/dense-ui.md` |
@@ -157,5 +176,5 @@ Load only what the trigger names. A typical task needs this file, the anti-slop 
 - Never copy another site's code, copy or assets. Learn the technique and rebuild it.
 - Motion explains a state change or guides attention. Nothing loops for decoration.
 - Draw icons (inline SVG or one icon set). No emoji as icons.
-- Work inside the project directory. Do not install packages or fetch anything from the network unless the user asks.
+- Work inside the project directory. Do not install packages. Reading the web for Gate 1b research (search, page reads, the Google Fonts list) is allowed; downloading code or assets into the project is not, unless the user asks.
 - Do not claim what you did not render. Say what you could not check.
