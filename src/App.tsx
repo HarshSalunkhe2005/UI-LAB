@@ -429,6 +429,7 @@ function Home() {
             <a href="/for-claude.md" className="hover:text-fg">For Claude</a>
             <a href={REPO} target="_blank" rel="noreferrer" className="hover:text-fg">GitHub</a>
           </nav>
+          <a href="https://worthatap.com/apps/ui-lab"><img src="https://worthatap.com/assets/badges/listed-worthatap.svg" alt="Listed on Worth a Tap" width="228" height="56" /></a>
         </div>
       </footer>
     </>
