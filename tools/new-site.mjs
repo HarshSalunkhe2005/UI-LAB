@@ -93,7 +93,7 @@ meta =
   `
   {
     slug: 'site-${name}',
-    title: 'Site: ${title.replace(/'/g, "\\'")}',
+    title: 'Site: ${title.replace(/[\\']/g, '\\$&')}',
     category: 'Sites',
     summary: 'TODO: two sentences. What the site is, and the one thing it proves.',
     when: ['TODO: who should reach for this', 'TODO: what to take from it'],
